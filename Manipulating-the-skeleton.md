@@ -57,8 +57,6 @@ The model is rigged!  You can now do what you need to do.
 
 If you only need to weight-paint and you do not need to export the skeleton, you can import into Blender with Bone Dir set to "Temperance (Average).  This will allow Blender to properly orient the bone orientations.  This will permanently destroy the skeleton internally however, as you can see:
 
-![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/ani_tutorial_img/01_04.png)
-
-*Note: I borrowed this image from my Trails of Cold Steel tutorial.  I attempted to recreate this in Kuro and it literally crashed my script with unrecoverable math errors.  You get the idea.*
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/skeleton_tutorial_img/02_01.png)
 
 Note that you do not need to use "Temperance (Average)" for weight-painting; this setting is mainly for comfort.  If you need to weight paint AND modify the skeleton, use "Blender (best for re-importing)" instead.
