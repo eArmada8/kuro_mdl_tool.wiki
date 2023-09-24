@@ -30,9 +30,9 @@ Please note that this is *not* a tutorial on 3D animation in Blender - I am not 
 
 - This is critical if you want to be able to use the animation in the game.  If you keep the default "Temperance (average)" then the bones will look correct in Blender but will be horribly distorted in the game.
 
-![](https://github.com/eArmada8/ed8pkg2gltf/blob/main/doc/ani_tutorial_img/01_04.png)
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/skeleton_tutorial_img/02_01.png)
 
-*Note: these images are from applying the transformation to the base model, not the animation model, but the effect is the same.  It is just easier for me to take a screenshot when doing it this way.  Also, these are taken from my Cold Steel tutorial, because attempting to use temperance in Kuro resulted in a python crash for me.*
+*Note: these images are from applying the transformation to the base model, not the animation model, but the effect is the same.  It is just easier for me to take a screenshot when doing it this way.*
 
 ## Finding the animation in Blender
 
