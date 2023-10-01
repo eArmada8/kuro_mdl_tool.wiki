@@ -233,19 +233,39 @@ Be sure to read my detailed discussion on materials [here](https://github.com/eA
 
 Now we need to edit the metadata and assign the materials.
 
-First, let's find out which materials we want to copy.  In Agnès's mesh_info (chr5001_c56/mesh_info.json), we can see that the four meshes we copied use ```"cloth_white"```, ```"rim_pale"```, ```"metal"``` and ```"body_skin"```.
+First, let's find out which materials we want to copy.  In Agnès's mesh_info (chr5001_c56/mesh_info.json), we can see that the four meshes we copied use ```"cloth_white"```, ```"rim_pale"```, ```"metal"``` and ```"body_skin"```.  (The entry for 2_mesh_body_c56_00.vb, for example, is the 3rd mesh (2_ - JSON starts at 0), named mesh_body_c56, 1st submesh (_00 - JSON starts at 0).  So look for ```"name": "mesh_body_c56"```, ```primitives```, ```"id_referenceonly": 0```, ```material```.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_01.png)
 
-Open up Agnès's material_info (chr5001_c56/material_info.json), and copy out the sections ```"cloth_white"```, ```"rim_pale"```, ```"metal"``` and ```"body_skin"```.  Paste them onto the end of Shizuna's material_info (chr5117/material_info.json).  Since ```"metal"``` and ```"body_skin"``` already exist in Shizuna’s models, rename the new ones to ```"metal2"``` and ```"body_skin2"```. *Be very careful with commas!*
+*Summary of materials:*
+
+```
+2_mesh_body_c56_00.vb: cloth_white
+2_mesh_body_c56_01.vb: rim_pale
+2_mesh_body_c56_07.vb: metal
+2_mesh_body_c56_08.vb: body_skin
+```
+
+Open up Agnès's material_info (chr5001_c56/material_info.json), and copy out the sections ```"cloth_white"```, ```"rim_pale"```, ```"metal"``` and ```"body_skin"```.  Paste them onto the end of Shizuna's material_info (chr5117/material_info.json).  Since ```"metal"``` and ```"body_skin"``` already exist in Shizuna’s models, rename the new ones to ```"metal2"``` and ```"body_skin2"```.
+
+*Note: Be very careful with commas!  I am using Notepad++, but if you are new to editing JSON, I HIGHLY recommend using a dedicated JSON editor like jsoneditoronline.org.  If you mess up even a single comma or bracket, python will reject your JSON and your build will fail!*
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_02.png)
 
-*Note: I am using Notepad++, but if you are new to editing JSON, I HIGHLY recommend using a dedicated JSON editor like jsoneditoronline.org.  If you mess up even a single comma or bracket, python will reject your JSON and your build will fail!*
-
-Open up Shizuna's mesh_info (chr5117/mesh_info.json).  Assign ```"cloth_white"```, ```"rim_pale"```, ```"metal2"``` and ```"body_skin2"``` to 2_mesh_bodyRe02_00, 2_mesh_bodyRe02_01, 2_mesh_bodyRe02_07, and 2_mesh_bodyRe02_09, respectively.
+We have added material entries to Shizuna's list of materials, but we still need to assign them to the meshes, or the meshes will just use the old materials instead.  Open up Shizuna's mesh_info (chr5117/mesh_info.json).  Assign ```"cloth_white"```, ```"rim_pale"```, ```"metal2"``` and ```"body_skin2"``` to 2_mesh_bodyRe02_00, 2_mesh_bodyRe02_01, 2_mesh_bodyRe02_07, and 2_mesh_bodyRe02_09, respectively.  (Again, for 2_mesh_bodyRe02_00.vb for example, go to ```"name": "mesh_bodyRe02"```, ```primitives```, ```"id_referenceonly": 0```, ```material```.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_03.png)
+
+*Summary of changes:*
+
+```
+2_mesh_bodyRe02_00.vb: cloth_white
+2_mesh_bodyRe02_01.vb: rim_pale
+2_mesh_bodyRe02_07.vb: metal2
+2_mesh_bodyRe02_09.vb: body_skin2
+```
+
+You do not need to delete the old materials (although you may, if you wish).  As of Kuro MDL Tools 1.5.2, the importer will pack in only the assigned materials and will ignore the rest.
 
 Pack and test your new model.  If all went well, you have a new mod!
 
