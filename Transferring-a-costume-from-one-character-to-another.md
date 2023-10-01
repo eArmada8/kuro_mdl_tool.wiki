@@ -237,13 +237,13 @@ First, let's find out which materials we want to copy.  In Agnès's mesh_info (c
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_01.png)
 
-Open up Agnès's material_info (chr5001_c56/material_info.json), and copy out the sections ```"cloth_white"```, ```"rim_pale"```, ```"metal"``` and ```"body_skin"```.  Paste them onto the end of Shizuna's material_info (chr5117/material_info.json).  *Be very careful with commas!*
+Open up Agnès's material_info (chr5001_c56/material_info.json), and copy out the sections ```"cloth_white"```, ```"rim_pale"```, ```"metal"``` and ```"body_skin"```.  Paste them onto the end of Shizuna's material_info (chr5117/material_info.json).  Since ```"metal"``` and ```"body_skin"``` already exist in Shizuna’s models, rename the new ones to ```"metal2"``` and ```"body_skin2"```. *Be very careful with commas!*
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_02.png)
 
 *Note: I am using Notepad++, but if you are new to editing JSON, I HIGHLY recommend using a dedicated JSON editor like jsoneditoronline.org.  If you mess up even a single comma or bracket, python will reject your JSON and your build will fail!*
 
-Open up Shizuna's mesh_info (chr5117/mesh_info.json).  Assign ```"cloth_white"```, ```"rim_pale"```, ```"metal"``` and ```"body_skin"``` to 2_mesh_bodyRe02_00, 2_mesh_bodyRe02_01, 2_mesh_bodyRe02_07, and 2_mesh_bodyRe02_09, respectively.
+Open up Shizuna's mesh_info (chr5117/mesh_info.json).  Assign ```"cloth_white"```, ```"rim_pale"```, ```"metal2"``` and ```"body_skin2"``` to 2_mesh_bodyRe02_00, 2_mesh_bodyRe02_01, 2_mesh_bodyRe02_07, and 2_mesh_bodyRe02_09, respectively.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_03.png)
 
