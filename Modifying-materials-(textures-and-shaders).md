@@ -1,6 +1,6 @@
 # Modifying materials (textures and shaders)
 
-This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#uv-maps-and-partial-texture-transplant).  Thank you to Arc for much of this information!
+This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#Understanding-and-obtaining-UV-maps).  Thank you to Arc for much of this information!
 
 ## Understanding materials
 
@@ -164,3 +164,105 @@ And in "shaders" I switch Switch_AlphaTest to 1.  (I also turn off double-sided,
 This time, after I [compile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model), the transparency is working!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/01_03.png)
+
+## Understanding and obtaining UV maps
+
+The UV maps in the Kuro engine are a little quirky.  If you just pull a texture into Blender and apply it to the mesh, it will look like this:
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_01.png)
+
+### Texture coordinate wrapping, mirroring, and other nonsense
+
+To make the life easier of 3D Modelers, texture coordinates can be off the texture, and the texture will repeat over and over again so that the coordinates will once again fall on the map.  This is advantageous so that, for example, the texture of the right hand and the left hand can be the same, and the texture map can be separate for each (instead of the two being right on top of each other.  For example, here is the map for Agnès's dress, which is 2_woman01_body79_03.vb:
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_02.png)
+
+First, just looking on the right side, you can see that the texture is vertically flipped.  This is a quirk of the Kuro engine - *all textures are fed into the GPU from the bottom to the top - even BC7.*  If you want, you can flip the image in Blender to see how the UV map actually applies (Image menu -> Flip -> Vertically).
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_03.png)
+
+Once it has been flipped, you can see that the UV map lines up properly now.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_04.png)
+
+The UV map is double the size of the texture itself.  You can see that the texture coordinates on the left are meant to be projected onto a mirror image of the texture on the right.  And looking at "c03_wear_akarui_W" which is mapped to 2_woman01_body79_03.vb, we can see the texture does indeed dictate mirroring on the X-direction (and wrapping on the Y-direction). (S/T/R is X/Y/Z)
+
+```
+    {
+        "id_referenceonly": 7,
+        "material_name": "c03_wear_akarui_W",
+        "shader_name": "chr_cloth",
+        "str3": "chr_cloth",
+        "textures": [
+            {
+                "texture_image_name": "chr5001_c03_03",
+                "texture_slot": 0,
+                "wrapS": 1,
+                "wrapT": 0
+            },
+```
+
+*Remember, 0 is REPEAT, 1 is MIRROR and 2 is CLAMP - as discussed [above](#Modifying-the-material-without-changing-it).*
+
+This means that the game will repeat the textures over and over like this when mapping the coordinates:
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_05.png)
+
+However, Blender wraps (repeats) by default, instead of mirror (ping-pong).  It is repeating the textures like this instead:
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_06.png)
+
+Therefore, if you really wanted to see what the texture should look like in Blender, you will need to recreate this node tree.  It implements reading the Y-coordinate from 1.0 to 0.0 instead of 0.0 to 1.0, sets X-coordinate to mirror (ping-pong) and the Y-coordinate to wrap (repeat).
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_07.png)
+
+*Note: You do *not* need to re-create these node trees, unless for some reason you need to see the results in Blender.  I have only put them together for illustration purposes.  However, if you want to re-create the node tree, they can be found in the Add menu at the top of the Shader editor, right above the nodes.  Also, this node tree does not implement MixRBG to add the secondary UV.*
+
+```
+UV Map: Add -> Input -> UV Map
+Separate / Combine XYZ: Add -> Convertor -> Separate / Combine XYZ
+Ping-Pong / Wrap: Add -> Convertor -> Math
+Map Range: Add -> Convertor -> Map Range
+```
+
+Again, [Please try this interactive wrap tool](https://webglfundamentals.org/webgl/webgl-3d-textures-repeat-clamp.html) to see REPEAT, CLAMP_TO_EDGE and MIRROR in action!  This tool is from [here](https://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html).
+
+### Obtaining a UV map for evaluating textures
+
+When evaluating what parts of a texture need to change, it is often useful to grab a UV map as png.
+
+1. Now that you have applied chr5001_c03_03.png to 2_woman01_body79_03.vb, make sure 2_woman01_body79_03.vb is selected, and go to the UV Editing workspace on the Topbar.  Note that two large editors predominate this workspace, [UV Editor](https://docs.blender.org/manual/en/latest/editors/uv/index.html) on the left and 3D Viewport in the middle.  Outliner and Properties continues to be on the right.
+
+2. In the 3D Viewport (center right), be sure that 2_woman01_body79_03.vb is the active mesh, and the viewport is in Edit Mode.  Everything should be selected (in bright orange); if this is not the case, Select Menu -> All (Press A) in the 3D Viewport.  Only vertices selected on the right will show up in the UV editor on the left.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_08.png)
+
+3. Since the UV map is utilizing mirror, we will need to export half the map at a time.  Select the entire map, Select Menu -> All (Press A) in the UV Editor.  Export the map, UV Menu -> Export UV Layout.  Save the PNG file.  *Despite having the entire map selected, only the part of the map over the texture will export.*
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_09.png)
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_10.png)
+
+4. To get the other side of the map, flip the map.  (UV menu -> Mirror -> X Axis)  Then you can export the other side.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_11.png)
+
+***Note:*** Often the map will not actually be on the texture, and will rely on texture mirroring / wrapping.  For instance, this is a very common scenario:
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_12.png)
+
+In order to export and preview this UV, you will need to bring it down to exactly where it would be if it were not wrapped/mirrored.  In the [Sidebar](https://docs.blender.org/manual/en/latest/editors/uv/sidebar.html), open the Image tab, and click on Y.  Here it is 1.47861, so subtract 1 and make it 0.47861.  If it is negative, then remove the whole number component, then *add to 1*.  For example, if it is -2.52139, then remove the whole number component (the 2, resulting in -0.52139), then add to 1 (1 + -0.52139 = 0.47861).
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_13.png)
+
+5. Once you have the UV map exported as a .png file, you can import it as a new layer on top of the texture in Paint.NET.  Do not forget to vertically flip the texture (and then flip it back when ready to insert into the game)!
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_14.png)
+
+### Manipulating the UV map itself
+
+If you want to edit the UV map, it is very straightforward to do so.
+
+All the same things you learned in the basic tutorial for manipulating the 3D Viewport and selecting, you do here in the *2D Viewport*.  Use the circle select, grab the vertices you want to transform, and transform them (transport, rotate, scale) using the tools.  Do not forget to go back into Object mode in the Layout workspace when you are done, and export the mesh.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_15.png)
