@@ -252,6 +252,25 @@ Open up Agnès's material_info (chr5001_c56/material_info.json), and copy out th
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_02.png)
 
+I also [changed the shade](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement) of the swimsuit a bit, making it silver.  You can download my modified texture here: [shizuna_c56_03_a.dds](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/shizuna_c56_03_a.dds).
+
+Update ```"cloth_white"``` to use the new texture.
+
+```
+    {
+        "id_referenceonly": 12,
+        "material_name": "cloth_white",
+        "shader_name": "chr_cloth",
+        "str3": "chr_cloth",
+        "textures": [
+            {
+                "texture_image_name": "shizuna_c56_03_a",
+                "texture_slot": 0,
+                "wrapS": 1,
+                "wrapT": 0
+            },
+```
+
 We have added material entries to Shizuna's list of materials, but we still need to assign them to the meshes, or the meshes will just use the old materials instead.  Open up Shizuna's mesh_info (chr5117/mesh_info.json).  Assign ```"cloth_white"```, ```"rim_pale"```, ```"metal2"``` and ```"body_skin2"``` to 2_mesh_bodyRe02_00, 2_mesh_bodyRe02_01, 2_mesh_bodyRe02_07, and 2_mesh_bodyRe02_09, respectively.  (Again, for 2_mesh_bodyRe02_00.vb for example, go to ```"name": "mesh_bodyRe02"```, ```primitives```, ```"id_referenceonly": 0```, ```material```.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_03.png)
