@@ -9,7 +9,7 @@ Please also visit the [Trails Research Group](https://github.com/Trails-Research
 - [Manipulating the skeleton](https://github.com/eArmada8/kuro_mdl_tool/wiki/Manipulating-the-skeleton)
   - How to rig the skeleton for weight painting, and also how to import a rigged model if you need to change the skeleton.
 - [Modifying materials (textures and shaders)](https://github.com/eArmada8/kuro_mdl_tool/wiki/Modifying-materials-(textures-and-shaders))
-  - How to change the shader parameters (shininess, lighting, etc etc) or swap them out entirely.
+  - How to change the shader parameters (shininess, lighting, etc etc) or swap them out entirely.  Also a short section on obtaining and manipulating UV maps.
 - [Transferring a costume from one character to another](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another)
   - How to transfer assets from one model to another, using a technique known as *weight transfer*.  Also, this tutorial involves a swimsuit - it is probably safe but open at work at your own discretion.
 - [Importing animations into Blender](https://github.com/eArmada8/kuro_mdl_tool/wiki/Importing-animations-into-Blender)
