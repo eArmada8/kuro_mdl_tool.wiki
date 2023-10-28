@@ -41,7 +41,7 @@ The model is rigged!  You can now do what you need to do.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/skeleton_tutorial_img/01_02.png)
 
-4. When you are done editing the skeleton, export as .glb/.gltf.  Use default settings.  Also, if your original model was not +Y Up, then be sure Transform -> +Y Up is checked (this only applies to using models not originally from the game).
+4. When you are done editing the skeleton, export as .glb/.gltf (File menu -> Export -> glTF 2.0).  Turn on Tangents export (Geometry -> Mesh -> Tangents).  Also, if your original model was not +Y Up, then be sure Transform -> +Y Up is checked (this only applies to using models not originally from the game).  For all other options, use default settings.
 
 5. If you already have a folder with an unpacked model of the same name, delete it.  (Back it up first if you made changes, etc.)  Blender changes the mesh order, which will result in all new mesh files with different file names.  kuro_mdl_import_meshes.py will know which set to import and which to ignore, but you may become confused and edit the wrong set of meshes.  It is best to just start clean.  If you have made changes to the materials, back those up!)
 
