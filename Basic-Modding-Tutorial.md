@@ -8,7 +8,7 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 
 1. Install Python 3, if you don't have it already.  (Microsoft store, I'm using python 3.9 but any version newer should work.)
 2. Install Blender (free!) in Steam.  Optional: change to 3.33 LTS (right click Blender in steam, select Properties -> Betas -> 3.33 stable LTS).
-3. Download DarkStarSword's plugin [here](https://github.com/DarkStarSword/3d-fixes/raw/master/blender_3dmigoto.py) (Right Click, Save As)
+3. Download DarkStarSword's plugin [here](https://raw.githubusercontent.com/DarkStarSword/3d-fixes/c6daca90d64b0fb53f2ebf70806e539b8007d328/blender_3dmigoto.py) (Right Click, Save As)
 4. [Install the plugin](https://www.youtube.com/watch?v=z2nvJzkwHHQ&t=360s) (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install, click the link for video.)
 5. Download the [Kuro MDL Tool](https://github.com/eArmada8/kuro_mdl_tool/releases).
 6. Run the included "install_python_modules.bat" batch file, which will install all necessary python libraries to use the toolset.
