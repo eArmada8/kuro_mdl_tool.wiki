@@ -6,7 +6,7 @@
 
 *Photo Credit: fakecheng*
 
-So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another).  For this tutorial, I will actually be using fakecheng's amazing fan recreation of Renne's exclusive Grim Kitty DLC, since the original is not available to PC gamers.
+So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another).  For this tutorial, I will actually be using fakecheng's amazing fan recreation of Renne's exclusive Grim Kitty DLC (with permission), since the original is not available to PC gamers.
 
 If we want to port Judith's Grimcat outfit to other characters, such as Renne, we would have to deal with the lack of tail bones on every other character.
 
@@ -135,7 +135,7 @@ The MDL cannot be re-compiled until materials are assigned to all existing meshe
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_02.png)
 
-We need to move ```body_skin```, ```g_add```, ```g_metal```, and ```g_titu``` from Judith to Renne's ```chr5114_c10/material_info.json```.  Open Renne's ```chr5007_c03/material_info.json``` and copy the entries to ```chr5114_c10/material_info.json```  Make sure to rename Judith's ```body_skin``` to ```body_skin.001```.  (I actually named it body_skin1 in both mesh_info.json and material_info.json, because I was not sure you could have a period in the name.  The most important thing is that the names in the two files match.)
+We need to move ```body_skin```, ```g_add```, ```g_metal```, and ```g_titu``` from Judith to Renne's ```chr5114_c10/material_info.json```.  Open Renne's ```chr5007_c03/material_info.json``` and copy the entries to ```chr5114_c10/material_info.json```  Make sure to rename Judith's ```body_skin``` to ```body_skin.001```.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_03.png)
 
@@ -147,7 +147,7 @@ If you followed every step correctly, you should now have a working model!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_05.png)
 
-It is now time to finish the model, by [connecting the head to the neck](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), [changing textures](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement), etc.  However, fakecheng has already done that for me, and even did body sculpting, added the eye mask, changed the shape of the ears, everything.  So here is the finished model!
+It is now time to finish the model, by [connecting the head to the neck](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), [changing textures](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement), etc.  However, fakecheng has already made this mod, and even did body sculpting, added the eye mask, changed the shape of the ears, everything.  So here is the finished model!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_06.png)
 
