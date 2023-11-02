@@ -131,11 +131,13 @@ From here we will be returning to the original techniques with the prior tutoria
 
 There is still work to do, changing texture colors, bonding the head to the neck, customizing the model, etc.  However, now is a good time to make sure our model works.
 
-The MDL cannot be re-compiled until materials are assigned to all existing meshes.  Edit ```chr5114_c10/mesh_info.json``` in a JSON editor.  Note that meshes chr5114_c10_setup02_06 through chr5114_c10_setup02_09 are originals from Renne, and the materials needed are already in Renne's ```chr5114_c10/material_info.json```; however chr5114_c10_setup02_10 through chr5114_c10_setup02_13 come from Judith and are new to Renne.  Further, Judith's ```body_skin``` has been renamed by Blender to ```body_skin.001``` because models cannot have duplicate materials.
+The MDL cannot be re-compiled until materials are assigned to all existing meshes.  Open ```chr5114_c10/mesh_info.json``` in a JSON editor.  Note that meshes chr5114_c10_setup02_06 through chr5114_c10_setup02_09 are originals from Renne, and the materials needed are already in Renne's ```chr5114_c10/material_info.json```; however chr5114_c10_setup02_10 through chr5114_c10_setup02_13 come from Judith and are new to Renne.  Further, Judith's ```body_skin``` has been renamed by Blender to ```body_skin.001``` because models cannot have duplicate materials.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_02.png)
 
 We need to move ```body_skin```, ```g_add```, ```g_metal```, and ```g_titu``` from Judith to Renne's ```chr5114_c10/material_info.json```.  Open Renne's ```chr5007_c03/material_info.json``` and copy the entries to ```chr5114_c10/material_info.json```  Make sure to rename Judith's ```body_skin``` to ```body_skin.001```.
+
+*NOTE: All the changes necessary are in material_info.json.  **Do not edit mesh_info.json!**  The import script will skip over entries with missing .fmt/.ib/.vb files automatically.  Removing the entries from mesh_info.json will confuse the import script, which counts from the first entry to the last - as implied by the name, ```id_referenceonly``` is ignored and is only for your reference.*
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_03.png)
 
@@ -214,7 +216,7 @@ python kuro_mdl_import_animation.py chr5114_m_wait2_st.mdl
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/06_02.png)
 
-add_ani_bones.py has a few options that you can use.  -b is required, and tells the script the base bone you want to transfer.  Since we specified ```-b Tail_01```, it will take Tail_01 (and all of its descendents, e.g. Tail_02, Tail_03, etc) and transfer them from Judith's Hips to Renne's Hips (Hips is the parent of Tail_01).  You can use -b more than once; for example to transfer FS01 and BS01 (skirt bones) you would use ```python add_ani_bones.py -b FS01 -b BS01 donor.glb recipient.glb``` and so on.  *Using -b more than once is necessary when the two base bones are not part of the same tree.  FS01 is a child of Hips, and BS01 is a child of Hips.  Neither is a descendent of the other.*
+add_ani_bones.py has a few options that you can use.  -b is required, and tells the script the base bone you want to transfer.  Since we specified ```-b Tail_01```, it will take Tail_01 (and all of its descendants, e.g. Tail_02, Tail_03, etc) and transfer them from Judith's Hips to Renne's Hips (Hips is the parent of Tail_01).  You can use -b more than once; for example to transfer FS01 and BS01 (skirt bones) you would use ```python add_ani_bones.py -b FS01 -b BS01 donor.glb recipient.glb``` and so on.  *Using -b more than once is necessary when the two base bones are not part of the same tree.  FS01 is a child of Hips, and BS01 is a child of Hips.  Neither is a descendant of the other.*
 
 Ordinarily the script will adjust the start time and the length of the donor animation to match the recipient animation.  -s tells it to leave the start time as is, and -l tells the script to keep the length (playback speed) the same.  Notice that I used -l above - Judith's transitions are longer than Renne's, so the default setting will cause the tail whip to speed up since the script will shorten the playtime.  Instead, I allow the tail to keep waving even after Renne has stopped transitioning.  You may have noticed this warning:
 
