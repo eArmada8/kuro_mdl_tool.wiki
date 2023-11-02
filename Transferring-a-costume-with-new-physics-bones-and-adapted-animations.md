@@ -6,7 +6,7 @@
 
 *Photo Credit: fakecheng*
 
-So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/ed8pkg2gltf/wiki/Transferring-a-costume-from-one-character-to-another).  For this tutorial, I will actually be using fakecheng's amazing fan recreation of Renne's exclusive Grim Kitty DLC, since the original is not available to PC gamers.
+So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another).  For this tutorial, I will actually be using fakecheng's amazing fan recreation of Renne's exclusive Grim Kitty DLC, since the original is not available to PC gamers.
 
 If we want to port Judith's Grimcat outfit to other characters, such as Renne, we would have to deal with the lack of tail bones on every other character.
 
@@ -94,22 +94,6 @@ Parent Tail_01 to Hips.  (Armature menu -> Parent -> Make.)  When presented with
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/02_11.png)
 
 The tail bones have now been attached to Renne's skeleton!
-
-## Adding the new bones to the bone palette
-
-The new bones are now part of Renne's skeleton, but they are not linked to any meshes.  In order for a mesh to use the bones, they must be in the bone palette of that mesh.  Luckily, Blender makes this very easy.
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_01.png)
-
-Select Renne's body mesh (chr5114_c10_setup02) in Object Mode.  In the vertex groups window, press the Add Vertex Group.  Name the new group Tail_01.  Repeat for Tail_02, Tail_03... all the way to Tail_Top.  Now the bones are useable by this mesh.
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_02.png)
-
-*Note, this only works because Blender automatically adds a special modifier to the model upon glTF import.  This modifier instructs Blender to assign armature bones to a mesh based on the **name** of the vertex group.*
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_03.png)
-
-*You do not need to make any changes to this modifier, just make sure not to delete or apply it.  Blender will work its magic when you export the model back to glTF.*
 
 ## Transferring meshes from the donor to the recipient
 
