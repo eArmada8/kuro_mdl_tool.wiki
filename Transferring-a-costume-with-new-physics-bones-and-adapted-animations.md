@@ -312,7 +312,7 @@ In t_item.json, find an unused item id, and insert a new item in the ```ItemTabl
 ```
 
 ```id``` should be unique to the table.  ```character_restriction``` should be the character id of Renne (19), you can find the correct id from t_name.tbl which we decompiled in the basic tutorial.  ```text2``` should be "2",
-```category``` should be 17, and ```subcategory``` should be 16, as far as I can tell (I may be wrong).  Set ```name``` and ```description``` to whatever you want.  I believe the 5th-8th bytes is the sort order variable as an [integer in Little Endian](https://www.save-editor.com/tools/wse_hex.html) (```CA 08 00 00``` is 2250 in decimal) although I have not experimented enough to find out.  Leave it alone, or try changing it.
+```category``` should be 17, and ```subcategory``` should be 15 (Kuro 1) or 16 (Kuro 2), as far as I can tell (I may be wrong).  Set ```name``` and ```description``` to whatever you want.  I believe the 5th-8th bytes is the sort order variable as an [integer in Little Endian](https://www.save-editor.com/tools/wse_hex.html) (```CA 08 00 00``` is 2250 in decimal) although I have not experimented enough to find out.  Leave it alone, or try changing it.
 
 In t_costume.tbl, we will tie the item we created to our costume.  Edit t_costume.json, and insert a new costume attachment in the ```CostumeParam``` section.  Here is the sample entry, again for Grim Kitty:
 
@@ -336,11 +336,11 @@ Again, it already exists, but if it did not, we would make an entry just like it
 
 The item now exists (and you can use my Cheat Engine table to give it to yourself).  However, it would still be nice to be able to obtain it in game.  I have not yet figured out the rules to the DLC table, so I will eventually update this.  But the simplest method that most modders currently use is to add it to a shop.  Edit t_shop.tbl.
 
-Under the ```ShopInfo``` section, you can see that the newstand in the beginning of the game is shop 20, and the shop inside the restaurant is shop 23.  (The restaurant is also listed as shops 21 and 22, which is confusing.  I suggest using the newstand.)
+Under the ```ShopInfo``` section, you can see that the newsstand in the beginning of the game is shop 20, and the shop inside the restaurant is shop 23.  (The restaurant is also listed as shops 21 and 22, which is confusing.  I suggest using the newsstand.)
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/07_01.png)
 
-Go to the ```ShopItem``` section, and add a new entry.  I put ```shop_id``` as 20 for the newstand, and ```item_id``` as 2725 for the Grim Kitty costume.
+Go to the ```ShopItem``` section, and add a new entry.  I put ```shop_id``` as 20 for the newsstand, and ```item_id``` as 2725 for the Grim Kitty costume.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/07_02.png)
 
@@ -348,7 +348,7 @@ Use json2tbl.py to turn any tables you modified back to .tbl format (usually t_i
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/07_03.png)
 
-If everything worked, you should now have a custome costume that you can buy.  Congratulations for making it to the end of this tutorial!
+If everything worked, you should now have a custom costume that you can buy.  Congratulations for making it to the end of this tutorial!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/07_04.png)
 
