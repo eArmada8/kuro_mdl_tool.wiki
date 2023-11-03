@@ -61,7 +61,7 @@ For NISA release:  The textures are kept in {Kuro Game Folder}/asset/dx11/image/
 
 ## Re-compiling the model
 
-Before doing any mods, I am actually going to go through repack the model.  This is a good exercise to make sure you know how to get a working MDL file from your unpacked model.  In addition, all subsequent mods below will refer back to this step.
+Before doing any mods, I am actually going to go through repacking the model.  This is a good exercise to make sure you know how to get a working MDL file from your unpacked model.  In addition, all subsequent mods below will refer back to this step.
 
 1. If you followed the above steps, you will have your original chr5001.mdl file, kuro_mdl_export_meshes.py, kuro_mdl_import_meshes.py, lib_fmtibvb.py and the chr5001 folder which contains your model files.
 
