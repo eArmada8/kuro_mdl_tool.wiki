@@ -54,6 +54,8 @@ To find the animation, first select it in the Outliner.  It belongs to the armat
 python kuro_mdl_import_animation.py
 ```
 
+- Note that Kuro animations use the bind pose as the skeleton, rather than the initial pose of the animation. This is not an issue if you are editing animations extracted from Kuro, but will be an issue if you attempt to import animations from elsewhere (Cold Steel uses the initial pose, for example). See [this tutorial](https://github.com/Trails-Research-Group/Doc/blob/main/tutorials/Import-custom-models-to-Kuro-no-Kiseki.md#setting-the-bind-pose-when-exporting) on how to change your animation to use the bind pose as skeleton.
+
 - Note that you *may* need to update ani script with your new start and stop times.  This is beyond the scope of this tutorial; please visit the [Trails Research Group](https://github.com/Trails-Research-Group#calvard-series) for more information.
 
 - Place your new .mdl file in the correct folder (see [the basic tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#re-compiling-the-model)).  If everything went well, your animation should play in-game!
