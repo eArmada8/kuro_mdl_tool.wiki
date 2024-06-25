@@ -20,7 +20,13 @@ First, let's get ourselves a model!  I want to mod Agnès' default costume today
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_01.png)
 
-Copy t_name.tbl from {Kuro Game Folder}/{language}/f/table/ into your KuroTools/scripts&tables folder.  Type ```cmd``` into the address bar and press enter to open the command line.  Run ```python tbl2json.py t_name.tbl``` and it will decode the .tbl file into a .json file.  Find your model.  Here I can see I want "Agnès Claudel" who is chr5001.  ***WARNING:** t_name.tbl has major spoilers for each game - do not carelessly browse this file if you care about spoilers!*
+Copy t_name.tbl into your KuroTools/scripts&tables folder.
+```
+For CLE releases:  The tables are kept in {Kuro Game Folder}/f/table/
+
+For NISA release:  The tables are kept in {Kuro Game Folder}/table/ AFTER decompressing misc.p3a
+```
+Type ```cmd``` into the address bar and press enter to open the command line.  Run ```python tbl2json.py t_name.tbl``` and it will decode the .tbl file into a .json file.  Find your model.  Here I can see I want "Agnès Claudel" who is chr5001.  ***WARNING:** t_name.tbl has major spoilers for each game - do not carelessly browse this file if you care about spoilers!*
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_02.png)
 
