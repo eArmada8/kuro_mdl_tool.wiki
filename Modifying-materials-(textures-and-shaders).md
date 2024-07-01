@@ -165,6 +165,52 @@ This time, after I [compile the model](https://github.com/eArmada8/ed8pkg2gltf/w
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/01_03.png)
 
+## Creating the mask and normal maps
+
+Trails into Daybreak uses a new type of texture which we are calling the mask map.  It is actually composed of three monochrome textures in one texture.  Each texture uses one color channel:  the red channel contains the *ambient occlusion* map, the green channel contains the *specular* map, and the blue channel contains a *cartoon edge strength* map.  Thank you to Vandread and Ryn for helping me work these out!
+
+Here you can see the effect of each individual map on the model - the clothes only:
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_01.png)
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_02.png)
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_03.png)
+
+To create these maps, as well as the normal map, I use [Normal Map Online](https://cpetry.github.io/NormalMap-Online/) by Christian Petry.  It is very easy to use.  Upload your texture in PNG format to the website.  I adjust the normal settings to strength of 0.8 and level of 8.8.  Here I will use default settings for everything else, but you may want to increase the ambient occlusion strength to 1 as well.
+
+*Note: You may want to make your own custom maps, that is fine.  Just make sure they are monochrome, and the remaining steps will be the same.*
+
+Once you have all your settings, press Download All.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_04.png)
+
+You should have four new textures.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_05.png)
+
+Load `AmbientOcclusionMap.png`, `SpecularMap.png` and `DisplacementMap.png` into Paint.NET as layers on a single image, by closing all images (empty workspace), then dragging all three images onto the workspace at once and selecting "Add Layers."  (We are going to use the displacement map as the cartoon edge strength map - it's not perfect but it does the job.)
+
+Select the top layer (which is `SpecularMap.png` in my example).  Open the Curves tool (Adjustments menu -> Curves, or press Ctrl-Shift-M).  1. Change the Transfer map from `Luminosity` to `RGB`.  2. For `SpecularMap` we will *unselect* Green.  3. Drag the upper right point down from the top to the bottom, which will remove the red and blue channels, leaving a green and black image.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_06.png)
+
+Go into Layer Properties (Layer menu -> Layer Properties, or press F4).  Change the Blend Mode to Additive.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_07.png)
+
+Repeat with the `DisplacementMap.png` (change to blue by removing red and green) and `AmbientOcclusionMap.png` (change to red by removing blue and green).
+
+If you have a bottom white layer, which usually happens as Paint.NET adds one by default, you should delete it.  Select that layer, then delete the layer (Layers menu -> Delete Layer, or press Ctrl-Shift-Del).  Your layers should look like this:
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_08.png)
+
+[Save your mask map as a BC7 DDS](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  Do the same for your normal map.
+
+Load the map into the game to see the result.  Here I think I would probably choose to increase the ambient occlusion strength to 1.0 instead of 0.5, but otherwise it is working as we intended!
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_09.png)
+
 ## Understanding and obtaining UV maps
 
 The UV maps in the Kuro engine are a little quirky.  If you just pull a texture into Blender and apply it to the mesh, it will look like this:
