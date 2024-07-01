@@ -167,7 +167,7 @@ This time, after I [compile the model](https://github.com/eArmada8/ed8pkg2gltf/w
 
 ## Creating the mask and normal maps
 
-Trails into Daybreak uses a new type of texture which we are calling the mask map.  It is actually composed of three monochrome textures in one texture.  Each texture uses one color channel:  the red channel contains the *ambient occlusion* map, the green channel contains the *specular* map, and the blue channel contains a *cartoon edge strength* map.  Thank you to Vandread and Ryn for helping me work these out!
+Trails into Daybreak uses a new type of texture which we are calling the mask map.  It is actually composed of three monochrome textures in one texture.  Each texture uses one color channel:  the red channel contains the *ambient occlusion* map, the green channel contains the *specular* map, and the blue channel contains a *cartoon edge strength* map.  Thank you to Vandread, Arc and Ryn for helping me work these out!
 
 Here you can see the effect of each individual map on the model - the clothes only:
 
