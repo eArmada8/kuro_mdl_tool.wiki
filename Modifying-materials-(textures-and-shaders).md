@@ -168,7 +168,9 @@ Create a duplicate backup copy of `c03_wear_akarui_W`.  We will need it in a mom
 
 Copy over `cloth_bright_npc` to Agnès' material_info.json, replacing `c03_wear_akarui_W`.  Change the name to `c03_wear_akarui_W`.  Change all the textures to the correct textures for `c03_wear_akarui_W`.  In the shaders section, replace the values (except any values starting with "Switch_" including "Switch_AlphaTest" which must remain untouched).  For example, for `shadowColor1_g`, the value is 0.56/0.43/0.41 in `cloth_bright_npc` but we need to change it to 0.44/0.42/0.49 since that the correct value from `c03_wear_akarui_W`.  *Note: I rounded here for clarity, but you do not want to reduce the precision - copy over the exact value!*
 
-You will also want to copy over the `unknown2` section at the bottom of the material.  Some of these values also function as switches.  For example, the first value is generally 0, but if set to 1 then the material will change from Alpha Opaque to Alpha Blend, independent of the `SWITCH_ALPHATEST`.  I have no idea why.
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/01_04.png)
+
+You will also want to copy over the `uv_map_indices` and `unknown2` section at the bottom of the material.  Some of the `unknown2` values also function as switches.  For example, the first value is generally 0, but if set to 1 then the material will change from Alpha Opaque to Alpha Blend, independent of the `SWITCH_ALPHATEST`.  I have no idea why.
 
 This time, after I [compile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model), the transparency is working!
 
