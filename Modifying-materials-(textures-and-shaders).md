@@ -29,6 +29,7 @@ Looking in metadata.json, we can see the material "cloth_wight".  Note that buil
         "material_name": "cloth_wight",
         "shader_name": "chr_cloth",
         "str3": "chr_cloth",
+        "shader_switches_hash_referenceonly": "518c1273a9b53411",
         "textures": [
             {
                 "texture_image_name": "chr5001_03",
@@ -93,7 +94,7 @@ Looking in metadata.json, we can see the material "cloth_wight".  Note that buil
 ```
 
 There are 5 sections to each material:
-1. The shader itself, described by name.  "shader_name" and "str3" which seem to be identical.  In the case above, "chr_cloth" refers to a compiled version of chr_cloth.fx, which is generally in a binary file (e.g. chr_cloth#a1b2c3d5.fxo.
+1. The shader itself, described by name.  "shader_name" and "str3" which seem to be identical.  In the case above, "chr_cloth" refers to a compiled version of chr_cloth.fx, which is generally in a binary file e.g. chr_cloth#a1b2c3d5.fxo.  We do *not* know which .fxo file corresponds to which shader configuration currently, but the game will hash the data in the .mdl and look up the correct .fxo file.  The 64-bit hash below the name is unique to kuro_mdl_tool and is used for finding and comparing shaders.
 2. The texture assignments.  Above you can see a base texture (chr5001_03.dds in texture slot 0), a normal map (chr5001_03_n.dds in texture slot 3), mask map (chr5001_03_q.dds in texture slot 7), and a gradient map (toon_cloth2.dds in texture_slot 9).
 3. Tuneable shader parameters.  The parameters themselves can be tuned by changing the numbers; however the parameters themselves cannot be changed.   For example, if "highLightIntensity_g" is not present, you cannot add it.  You also cannot delete parameters that the shader expects to be present.  Finally, some shader switches are here, we do not know why - assume you cannot change any parameters that start with "Switch_".
 4. Shader switches.  These tell the compiler how to configure the shader (what features are present or absent).  These cannnot be changed.
@@ -104,13 +105,13 @@ There are 5 sections to each material:
 
 To change textures, see [the basic modding tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  Note that if you are not changing the material, then you can change the textures but NOT the texture slots.  (*e.g.* If the material expects a normal map, you *must* provide one.)  You cannot simply remove the slot and you cannot add new slots, unless you change the material.
 
-*Note that Kuro expects the textures to be vertically flipped, even BC7 textures.  Also note that texture slot 7 is something called a mask map, which is 4 greyscale textures combined into a single texture - emissive texture on the red channel, detail on green, occlusive on blue and alpha on alpha.
+*Note that Kuro expects the textures to be vertically flipped, even BC7 textures.  Also note that texture slot 7 is something called a [mask map](#creating-the-mask-and-normal-maps), which is 3 greyscale textures combined into a single texture - an ambient occlusion texture on the red channel, a specular map on the green channel, and a cartoon edge strength on the blue channel.*
 
 To change the tuneable parameters, simply modify the numbers.  Send "glowIntensity_g" into the stratosphere if you like.  We do not know what the valid ranges are for each parameter.  Experiment, or look at other models / materials.  Again, you cannot add or remove parameters without changing the material, and to my knowledge you cannot change values for "Switch_" parameters.
 
-To change the texture sampler definitions, you can edit the values.  Valid values for wrapS and wrapT 0 (REPEAT), 1 (MIRROR) and 2 (CLAMP).  [Here is a tutorial on what these values mean](https://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html) - keep in mind the tutorial was written for WebGL, but the fundamentals are the same.
+To change the texture sampler definitions, you can edit the values.  Valid values for wrapS and wrapT include 0 (REPEAT), 1 (MIRROR) and 2 (CLAMP).  [Here is a tutorial on what these values mean](https://webglfundamentals.org/webgl/lessons/webgl-3d-textures.html) - keep in mind the tutorial was written for WebGL, but the fundamentals are the same.
 
-You cannot change the shaders or the shader switches without changing the material.  Changing the shaders themselves *is* changing the materials, see the next section on how to do this.  (Changing the .fx file without changing the parameter list [will lead to crashes](https://github.com/Trails-Research-Group/Doc/wiki/How-to:-Import-custom-models-to-Cold-Steel-IV#updating-shader-paths).)  Changing the shader switches will have no effect at all; those switches will be compiled into dummy .fx.phyre files that are discarded.
+You cannot change the shaders or the shader switches without changing the material.  Changing the shaders themselves *is* changing the materials, see the next section on how to do this.  (Changing the switches list incorrectly will probably not result in crashes, but that particular mesh will not render.)
 
 ## Changing the material
 
@@ -124,42 +125,50 @@ Notice however that the transparent part of the skirt is black, instead of trans
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/01_02.png)
 
-We can see why when we look at the material shader.  [Above](#understanding-materials), I had identified Agnès' skirt as "c03_wear_akarui_W" by peeking inside mesh_info.json.  Going into "material_switches" within "c03_wear_akarui_W" in metadata.json, I can see that "SWITCH_ALPHATEST" is not present.  Under "shaders" (the parameters), "Switch_AlphaTest" is set to 0.
+We can see why when we look at the material shader.  [Above](#understanding-materials), I had identified Agnès' skirt as `c03_wear_akarui_W` by peeking inside mesh_info.json.  Going into `material_switches` within `c03_wear_akarui_W` in metadata.json, I can see that `SWITCH_ALPHATEST` is not present.  Under "shaders" (the parameters), `Switch_AlphaTest` is set to 0.
 
-We may or may not be able to just turn the switch on.  That is because turning on the switch changes the configuration of chr_cloth.fx, and we are unable to compile a new configuration.  We ***must*** use an existing shader configuration (one of the chr_cloth#________.fxo files that are already in the game).
+We may or may not be able to just turn the switch on.  That is because turning on the switch changes the configuration of chr_cloth.fx, and we are unable to compile a new configuration.  We ***must*** use an existing shader configuration (one of the chr_cloth#________.fxo files that are already in the game).  This means that both the specific combination of switches, *and the order in which they are listed,* must be a combination and order that already exists in compiled form in the game.
 
-The safest thing to do is to completely transplant in a new material from another model (because chr5001_c03.mdl does not have any configurations of chr_cloth.fx with SWITCH_ALPHATEST enabled).  I found one, "cloth_other" from chr5001_c55.mdl, that is very similarly configured.  It is possible to slowly transfer all the parameter values from "cloth_other" to "c03_wear_akarui_W".
-
-However, after careful study, I can see that the real difference with SWITCH_ALPHATEST is that it allows us to change Switch_AlphaTest from 1 to 0.
-
-So to the "material_switches" section of "c03_wear_akarui_W", I add:
+The safest thing to do is to completely transplant in a new material.  Looking at the entry for `c03_wear_akarui_W` in material_info.json:
 
 ```
+    {
+        "id_referenceonly": 7,
+        "material_name": "c03_wear_akarui_W",
+        "shader_name": "chr_cloth",
+        "str3": "chr_cloth",
+        "shader_switches_hash_referenceonly": "a8b9eb0baf9ad2dc",
+        "textures": [
             {
-                "material_switch_name": "SWITCH_ALPHATEST",
-                "int2": -1
-            },
+                "texture_image_name": "chr5001_c03_03",
+                "texture_slot": 0,
+...
 ```
 
-And in "shaders" I switch Switch_AlphaTest to 1.  (I also turn off double-sided, so the pleats are not showing through.)
+We can see that the shader is `chr_cloth` and the computed shader hash is `a8b9eb0baf9ad2dc` (together they are `chr_cloth#a8b9eb0baf9ad2dc`).  Here we will use kuro_find_similar_shaders.py, which is available in Kuro MDL Tool v1.5.9 or newer.  The shaders database, kuro_shaders.csv, should be in the same folder as kuro_find_similar_shaders.py.
 
 ```
-            {
-                "shader_name": "Switch_AlphaTest",
-                "type_int": 0,
-                "data": 1
-            },
-            {
-                "shader_name": "Switch_Metal",
-                "type_int": 0,
-                "data": 0
-            },
-            {
-                "shader_name": "Switch_DoubleSide",
-                "type_int": 0,
-                "data": 0
-            },
+> python3 kuro_find_similar_shaders.py
+Please enter name of shader to analyze: chr_cloth#a8b9eb0baf9ad2dc
+Please enter game restriction [KURO1, KURO2, or blank for None]: KURO1
+Restrict matches to chr_cloth? [Y/n]: Y
 ```
+
+It will generate a report file, `report_KURO1_chr_cloth#a8b9eb0baf9ad2dc.txt`.  Scanning the results, we can find a shader that is otherwise identical, except for Alpha testing:
+
+```
+chr_cloth#33c952f4581366bf: (available in a1003d.mdl)
+SWITCH_ALPHATEST: -1
+Switch_AlphaTest: 1
+```
+
+According to the report, we can find `chr_cloth#33c952f4581366bf` in `a1003d.mdl`.  Unpacking that model and searching material_info.json, we find that `chr_cloth#33c952f4581366bf` is used by `cloth_bright_npc`.
+
+Create a duplicate backup copy of `c03_wear_akarui_W`.  We will need it in a moment.
+
+Copy over `cloth_bright_npc` to Agnès' material_info.json, replacing `c03_wear_akarui_W`.  Change the name to `c03_wear_akarui_W`.  Change all the textures to the correct textures for `c03_wear_akarui_W`.  In the shaders section, replace the values (except any values starting with "Switch_" including "Switch_AlphaTest" which must remain untouched).  For example, for `shadowColor1_g`, the value is 0.56/0.43/0.41 in `cloth_bright_npc` but we need to change it to 0.44/0.42/0.49 since that the correct value from `c03_wear_akarui_W`.  *Note: I rounded here for clarity, but you do not want to reduce the precision - copy over the exact value!*
+
+You will also want to copy over the `unknown2` section at the bottom of the material.  Some of these values also function as switches.  For example, the first value is generally 0, but if set to 1 then the material will change from Alpha Opaque to Alpha Blend, independent of the `SWITCH_ALPHATEST`.  I have no idea why.
 
 This time, after I [compile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model), the transparency is working!
 
