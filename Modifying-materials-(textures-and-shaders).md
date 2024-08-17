@@ -188,7 +188,7 @@ Here you can see the effect of each individual map on the model - the clothes on
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_03.png)
 
-To create these maps, as well as the normal map, I use [Normal Map Online](https://cpetry.github.io/NormalMap-Online/) by Christian Petry.  It is very easy to use.  Upload your texture in PNG format to the website.  I adjust the normal settings to strength of 0.8 and level of 8.8.  Here I will use default settings for everything else, but you may want to increase the ambient occlusion strength to 1 as well.
+To create these maps, as well as the normal map, I use [Normal Map Online](https://cpetry.github.io/NormalMap-Online/) by Christian Petry.  It is very easy to use.  Upload your texture in PNG format to the website.  I adjust the normal settings to strength of 0.8 and level of 8.8.  Here I used default settings for everything else, but I recommend increasing the ambient occlusion strength from 0.5 to 1 as well.  *(You will see there is not enough AO in the resultant screenshots, but I was too lazy to take them again.)*
 
 *Note: You may want to make your own custom maps, that is fine.  Just make sure they are monochrome, and the remaining steps will be the same.*
 
