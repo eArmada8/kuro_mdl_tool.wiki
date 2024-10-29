@@ -102,6 +102,8 @@ Place your custom files into the folders, and p3a_tool.exe in the base folder.  
 
 First, we will do a very simple mod - removing an entire submesh.  ***Blender is not involved***, but we will use it to *preview* what will happen.
 
+*Note: Certain games using the MDL format, such as *Ys X: Nordics*, will not accept models with deleted meshes.  I do not yet have a solution to this.*
+
 1. Load Agnès' meshes into Blender.  (File menu -> Import -> 3DMigoto raw buffers (.vb + .ib))  The meshes are in {Work Folder}/chr5001/.
 
 2. Notice that there seems to be two overlapping Agnès.  That is because 1_chr5001_shadow_setup_00.vb is her shadow mesh (the mesh used to render a shadow).  Hide (press H) or delete (press X) that mesh from Blender (deleting in Blender will not delete it from the model.)
@@ -151,6 +153,8 @@ This time I want to Agnès' purse, since it looks funny floating there now that 
 2. Go back into Object Mode.
 
 3. Export the mesh.  File menu -> Export -> 3DMigoto raw buffers (.vb + .ib)  Overwrite the original 2_chr5001_body_setup36_00.vb.  (Again, I recommend backing up your files first.)
+
+*Note:* If you are using the newer versions of the 3DMigoto plugin, it will output a .vb0 file instead of a .vb file.  ***DO NOT RENAME THIS FILE***.  The import script knows to look for .vb0 instead of .vb, and will refuse to load the file if it has been renamed back to a .vb file!
 
 4. You will notice that the inner lining of her purse is part of her sweater mesh, 2_chr5001_body_setup36_03.vb.  Repeat steps 1-3 for 2_chr5001_body_setup36_03.vb, removing only the purse liner.
 
