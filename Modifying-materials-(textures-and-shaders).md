@@ -206,6 +206,8 @@ You should have four new textures.
 
 Load `AmbientOcclusionMap.png`, `SpecularMap.png` and `DisplacementMap.png` into Paint.NET as layers on a single image, by closing all images (empty workspace), then dragging all three images onto the workspace at once and selecting "Add Layers."  (We are going to use the displacement map as the cartoon edge strength map - it's not perfect but it does the job.)
 
+*Note: When I originally wrote this tutorial, I used the displacement map for the cartoon edge strength map.  Now, however, I do not bother - I just use a solid dark grey square, resulting in even outlines.  Either method is valid.*
+
 Select the top layer (which is `SpecularMap.png` in my example).  Open the Curves tool (Adjustments menu -> Curves, or press Ctrl-Shift-M).  1. Change the Transfer map from `Luminosity` to `RGB`.  2. For `SpecularMap` we will *unselect* Green.  3. Drag the upper right point down from the top to the bottom, which will remove the red and blue channels, leaving a green and black image.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/03_06.png)
