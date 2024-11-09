@@ -1,6 +1,6 @@
 # Modifying materials (textures and shaders)
 
-This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#Understanding-and-obtaining-UV-maps).  Thank you to Arc for much of this information!
+This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  Included is a tutorial on working with the mask texture (that pink _p / _q texture), [here](#creating-the-mask-and-normal-maps).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#Understanding-and-obtaining-UV-maps).  Thank you to Arc for much of this information!
 
 ## Understanding materials
 
