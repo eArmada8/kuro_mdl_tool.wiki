@@ -24,11 +24,21 @@ Copy t_name.tbl into your KuroTools/scripts&tables folder.
 ```
 For CLE releases:  The tables are kept in {Kuro Game Folder}/f/table/
 
-For NISA release:  The tables are kept in {Kuro Game Folder}/table/ AFTER decompressing misc.p3a
+For NISA release:  The tables are kept in {Kuro Game Folder}/table/ AFTER decompressing script_en.p3a
 ```
-Type ```cmd``` into the address bar and press enter to open the command line.  Run ```python tbl2json.py t_name.tbl``` and it will decode the .tbl file into a .json file.  Find your model.  Here I can see I want "Agnès Claudel" who is chr5001.  ***WARNING:** t_name.tbl has major spoilers for each game - do not carelessly browse this file if you care about spoilers!*
+Type ```cmd``` into the address bar and press enter to open the command line.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_02.png)
+
+*NISA release*:  Extract the .tbl files from the script_en.p3a with p3a_tool.exe (comes with NISA Daybreak, Ys X, etc).
+
+```
+p3a_tool.exe extract script_en.p3a
+```
+
+Copy t_name.tbl to your KuroTools installation, to the folder with tbl2json.py.
+
+Run ```python tbl2json.py t_name.tbl``` and it will decode the .tbl file into a .json file.  Find your model.  Here I can see I want "Agnès Claudel" who is chr5001.  ***WARNING:** t_name.tbl has major spoilers for each game - do not carelessly browse this file if you care about spoilers!*
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_03.png)
 
@@ -46,12 +56,20 @@ For NISA release:  The models are kept in {Kuro Game Folder}/asset/common/model/
                    The model config files are kept in {Kuro Game Folder}/asset/common/model_info/ AFTER decompressing asset_common_model_info.p3a
 ```
 
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_05.png)
+*NISA release*:  Extract the .mdl files from the asset_common_model.p3a with p3a_tool.exe.
+
+```
+p3a_tool.exe extract asset_common_model.p3a
+```
 
 3. Copy chr5001.mdl to a folder, which I will refer to as the *work folder*, along with kuro_mdl_export_meshes.py, kuro_mdl_import_meshes.py and lib_fmtibvb.py.  Double click kuro_mdl_export_meshes.py and it will unpack your model.  When it is done, you will have a new folder, chr5001 with the unpacked model inside.
 
 *NOTE: Instead I actually recommend running kuro_mdl_export_meshes.py from the command line.*  Again, type ```cmd``` into the address bar of the windows explorer menu, then type:
-```python kuro_mdl_export_meshes.py```
+
+```
+python kuro_mdl_export_meshes.py chr5001.mdl
+```
+
 Python will not report any errors if the script crashes when you double-click the script, and no one will be able to help you.  Run from the command line for helpful error messages.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_06.png)
@@ -92,7 +110,11 @@ asset/common/model_info/
 asset/dx11/image/
 ```
 
-Place your custom files into the folders, and p3a_tool.exe in the base folder.  Then, from the command line, run ```p3a_tool archive 99_all_my_mods.p3a asset\common\model asset\common\model_info asset\dx11\image``` and it will create a new archive called 99_all_my_mods.p3a.  Put 99_all_my_mods.p3a in {Kuro Game Folder}/Mods/ (The mods are loaded in lexicographical order).
+Place your custom files into the folders, and p3a_tool.exe in the base folder.  Then, from the command line, run
+```
+p3a_tool.exe archive 99_all_my_mods.p3a asset\common\model asset\common\model_info asset\dx11\image
+```
+and it will create a new archive called 99_all_my_mods.p3a.  Put 99_all_my_mods.p3a in {Kuro Game Folder}/Mods/ (The mods are loaded in lexicographical order).
 
 4. Load the game to see the result!
 
