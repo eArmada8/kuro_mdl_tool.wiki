@@ -149,6 +149,8 @@ If you followed every step correctly, you should now have a working model!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_05.png)
 
+*NOTE:* Sometimes the new skeleton from Blender has inconsistencies with the original Falcom model.  I have seen problems mostly with locators (for example, the character is holding a weapon in the wrong place).  In some severe cases attachments may not work at all (for example, Judith's sunglasses might disappear).  If this happens, use [this script](https://raw.githubusercontent.com/eArmada8/kuro_mdl_tool/refs/heads/master/misc/kuro_replace_new_skeleton_json_w_old_values.py) to copy all the original Falcom values from the original skeleton back to the new skeleton.  When you run the script, it will first ask you for the new skeleton.json that you made using kuro_gltf_to_meshes.py.  Just drag the file into the window, and press Enter.  Then it will ask you for the original skeleton.json you got from kuro_mdl_export_meshes.py.  Drag that file into the window and press Enter.  It will then copy all the original Falcom data from the original skeleton.json into the new skeleton.json, while preserving your new bones!
+
 It is now time to finish the model, by [connecting the head to the neck](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), [changing textures](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement), etc.  However, fakecheng has already made this mod, and even did body sculpting, added the eye mask, changed the shape of the ears, everything.  So here is the finished model!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_06.png)
@@ -312,7 +314,7 @@ In t_item.json, find an unused item id, and insert a new item in the ```ItemTabl
 ```
 
 ```id``` should be unique to the table.  ```character_restriction``` should be the character id of Renne (19), you can find the correct id from t_name.tbl which we decompiled in the basic tutorial.  ```text2``` should be "2",
-```category``` should be 17, and ```subcategory``` should be 15 (Kuro 1) or 16 (Kuro 2), as far as I can tell (I may be wrong).  Set ```name``` and ```description``` to whatever you want.  I believe the 5th-8th bytes is the sort order variable as an [integer in Little Endian](https://www.save-editor.com/tools/wse_hex.html) (```CA 08 00 00``` is 2250 in decimal) although I have not experimented enough to find out.  Leave it alone, or try changing it.
+```category``` should be 17, and ```subcategory``` should be 15 (Kuro 1) or 16 (Kuro 2 / Kai), as far as I can tell (I may be wrong).  Set ```name``` and ```description``` to whatever you want.  I believe the 5th-8th bytes is the sort order variable as an [integer in Little Endian](https://www.save-editor.com/tools/wse_hex.html) (```CA 08 00 00``` is 2250 in decimal) although I have not experimented enough to find out.  Leave it alone, or try changing it.
 
 In t_costume.tbl, we will tie the item we created to our costume.  Edit t_costume.json, and insert a new costume attachment in the ```CostumeParam``` section.  Here is the sample entry, again for Grim Kitty:
 
