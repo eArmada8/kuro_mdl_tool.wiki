@@ -8,7 +8,7 @@ Materials are the combination of textures and a pixel shader (a small program us
 
 Every mesh in a model must have a material applied to it.  This assignment is made in the mesh_info.json file, which is a plain text file in JSON format.  If you edit this file in notepad, you will see its assigned material.  For example, in Agnès' default outfit (chr5001.mdl), her jacket (2_chr5001_body_setup36_04.vb) is assigned to "cloth_wight".
 
-Contents of polySurface4962_07.material:
+Contents of mesh_info.json:
 ```
     {
         "name": "chr5001_body_setup36",
