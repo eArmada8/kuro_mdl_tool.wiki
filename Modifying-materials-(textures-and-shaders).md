@@ -21,7 +21,7 @@ Contents of mesh_info.json:
 ...
 ```
 
-Looking in metadata.json, we can see the material "cloth_wight".  Note that build_collada.py will look in material_info.json for the actual material definition, as information in mesh_info.json is nothing more than an assignment.
+Looking in metadata.json, we can see the material "cloth_wight".  Note that kuro_mdl_import_meshes.py will look in material_info.json for the actual material definition, as information in mesh_info.json is nothing more than an assignment.
 
 ```
     {
