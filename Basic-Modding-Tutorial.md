@@ -11,8 +11,9 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 3. Download DarkStarSword's plugin [here](https://raw.githubusercontent.com/DarkStarSword/3d-fixes/master/blender_3dmigoto.py) (Right Click, Save As)
 4. [Install the plugin](https://www.youtube.com/watch?v=z2nvJzkwHHQ&t=360s) (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install, click the link for video.)
 5. Download the [Kuro MDL Tool](https://github.com/eArmada8/kuro_mdl_tool/releases).
-6. Run the included "install_python_modules.bat" batch file, which will install all necessary python libraries to use the toolset.
-7. Download [Kuro Tools](https://github.com/nnguyen259/KuroTools/releases), which we will use to read the t_name table.  (Kuro Tools comes with its own MDL editor!  Give it a try, although this tutorial is for my tool.)
+6. For NISA Daybreak / Daybreak II / Horizon, download [p3a_extract.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_extract.exe) and [p3a_archive.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_archive.exe).  For GungHo Trails in the Sky, download [sky_extract_pac.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/sky_extract_pac.exe).
+7. Run the included "install_python_modules.bat" batch file, which will install all necessary python libraries to use the toolset.
+8. Download [Kuro Tools](https://github.com/nnguyen259/KuroTools/releases), which we will use to read the t_name table.  (Kuro Tools comes with its own MDL editor!  Give it a try, although this tutorial is for my tool.)
 
 ## Obtaining and decompiling a model
 
@@ -24,16 +25,24 @@ Copy t_name.tbl into your KuroTools/scripts&tables folder.
 ```
 For CLE releases:  The tables are kept in {Kuro Game Folder}/f/table/
 
-For NISA release:  The tables are kept in {Kuro Game Folder}/table/ AFTER decompressing script_en.p3a
+For NISA release:  The tables are kept in {Kuro Game Folder}/table/ AFTER decompressing script_en.p3a (or script_eng.p3a in Horizon)
+
+For GungHo Sky 1st:  The tables are kept in /table_en after decompressing {Sky 1st Game Folder}/pac/steam/table_en.pac
 ```
 Type ```cmd``` into the address bar and press enter to open the command line.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_02.png)
 
-*NISA release*:  Extract the .tbl files from the script_en.p3a with p3a_tool.exe (comes with NISA Daybreak, Ys X, etc).
+*NISA release*:  Extract the .tbl files from the script_en.p3a with [p3a_extract.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_extract.exe).  Drag table_en.pac onto p3a_extract.exe *or* run from the command line:
 
 ```
-p3a_tool.exe extract script_en.p3a
+p3a_extract.exe table_en.pac
+```
+
+*GungHo release*:  Extract the .tbl files from the table_en.pac with [sky_extract_pac.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/sky_extract_pac.exe).  Drag table_en.pac onto sky_extract_pac.exe *or* run from the command line:
+
+```
+sky_extract_pac.exe table_en.pac
 ```
 
 Copy t_name.tbl to your KuroTools installation, to the folder with tbl2json.py.
@@ -44,23 +53,33 @@ Run ```python tbl2json.py t_name.tbl``` and it will decode the .tbl file into a 
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/01_04.png)
 
-2. (For NISA releases) ***I do not have the NISA release, so I will do my best here.  (I will buy the game when the English language release comes out, and will update these instructions as necessary.)***  Drag asset_common_model.p3a onto p3a_tool.exe to decompress /asset/common/model/ into your {Kuro Game Folder} folder.  The file you want is {Kuro Game Folder}/asset/common/model/chr5001.mdl.
+2. (For NISA releases) Drag asset_common_model.p3a onto p3a_extract.exe to decompress /asset/common/model/ into your {Kuro Game Folder} folder.  The file you want is {Kuro Game Folder}/asset/common/model/chr5001.mdl.
 
 (For CLE releases)  The file you want is {Kuro Game Folder}/c/asset/common/model/chr5001.mdl.
 
 ```
-For CLE releases:  The models are kept in {Kuro Game Folder}/c/asset/common/model/
-                   The model config files are kept in {Kuro Game Folder}/f/asset/common/model_info/
+For CLE releases:   The models are kept in {Kuro Game Folder}/c/asset/common/model/
+                    The model config files are kept in {Kuro Game Folder}/f/asset/common/model_info/
 
-For NISA release:  The models are kept in {Kuro Game Folder}/asset/common/model/ AFTER decompressing asset_common_model.p3a
-                   The model config files are kept in {Kuro Game Folder}/asset/common/model_info/ AFTER decompressing asset_common_model_info.p3a
+For NISA release:   The models are kept in {Kuro Game Folder}/asset/common/model/ AFTER decompressing asset_common_model.p3a
+                    The model config files are kept in {Kuro Game Folder}/asset/common/model_info/ AFTER decompressing asset_common_model_info.p3a
+
+For GungHo Sky 1st: The models are kept in /model/ AFTER decompressing {Sky 1st Game Folder}/pac/steam/asset_common_model.pac
+                    The model config files are kept in /model_info/ AFTER decompressing {Sky 1st Game Folder}/pac/steam/asset_common_model_info.pac
 ```
 
-*NISA release*:  Extract the .mdl files from the asset_common_model.p3a with p3a_tool.exe.
+*NISA release*:  Extract the .mdl files from the asset_common_model.p3a with p3a_extract.exe.  Drag asset_common_model.pac onto p3a_extract.exe *or* run from the command line:
 
 ```
-p3a_tool.exe extract asset_common_model.p3a
+p3a_extract.exe asset_common_model.pac
 ```
+
+*GungHo release*:  Extract the .tbl files from the asset_common_model.pac with sky_extract_pac.exe.  Drag asset_common_model.p3a onto sky_extract_pac.exe *or* run from the command line:
+
+```
+sky_extract_pac.exe asset_common_model.pac
+```
+
 
 3. Copy chr5001.mdl to a folder, which I will refer to as the *work folder*, along with kuro_mdl_export_meshes.py, kuro_mdl_import_meshes.py and lib_fmtibvb.py.  Double click kuro_mdl_export_meshes.py and it will unpack your model.  When it is done, you will have a new folder, chr5001 with the unpacked model inside.
 
@@ -79,8 +98,9 @@ Inside the {Work Folder}/chr5001/ folder, you will see 1. all the meshes (.fmt/.
 Textures are not kept in the .mdl file.  Edit image_list.json with Notepad or equivalent to see what the texture filenames are.
 
 ```
-For CLE releases:  The textures are kept in {Kuro Game Folder}/c/asset/dx11/image/
-For NISA release:  The textures are kept in {Kuro Game Folder}/asset/dx11/image/ AFTER decompressing asset_image.p3a
+For CLE releases:    The textures are kept in {Kuro Game Folder}/c/asset/dx11/image/
+For NISA release:    The textures are kept in {Kuro Game Folder}/asset/dx11/image/ AFTER decompressing asset_image.p3a
+For GungHo release:  The textures are kept in /image/ AFTER decompressing {Sky 1st Game Folder}/pac/steam/image.pac
 ```
 
 ## Re-compiling the model
@@ -105,16 +125,18 @@ Before doing any mods, I am actually going to go through repacking the model.  T
 (For NISA release)  You can make your own .p3a file that overrides the base game files.  Create the following file tree:
 
 ```
-asset/common/model/
-asset/common/model_info/
-asset/dx11/image/
+99_all_my_mods/asset/common/model/
+99_all_my_mods/asset/common/model_info/
+99_all_my_mods/asset/dx11/image/
 ```
 
-Place your custom files into the folders, and p3a_tool.exe in the base folder.  Then, from the command line, run
+Place your custom files into the folders, and [p3a_archive.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_archive.exe) in the base folder.  Then drag the `mymod` folder onto p3a_archive.exe *or*, from the command line, run
 ```
-p3a_tool.exe archive 99_all_my_mods.p3a asset\common\model asset\common\model_info asset\dx11\image
+p3a_archive.exe 99_all_my_mods
 ```
-and it will create a new archive called 99_all_my_mods.p3a.  Put 99_all_my_mods.p3a in {Kuro Game Folder}/Mods/ (The mods are loaded in lexicographical order).
+and it will create a new archive called 99_all_my_mods.p3a.  Put 99_all_my_mods.p3a in {Kuro Game Folder}/mods/ (The mods are loaded in lexicographical order).
+
+(For GungHo release)  The game will load your modded files, but not if the original .pac remains.  Put the unpacked folders into the root folder (with sora_1st.exe) and remove or rename the original .pac file so that the game cannot find it.  For example, if you unpack asset_common_model.pac, then rename that file, and put the `/asset` folder you unpacked into the same folder as sora_1st.exe, then put your mods in the `{sora_1st.exe folder}/asset/common/model/`.
 
 4. Load the game to see the result!
 
