@@ -99,7 +99,9 @@ There are 5 sections to each material:
 3. Tuneable shader parameters.  The parameters themselves can be tuned by changing the numbers; however the parameters themselves cannot be changed.   For example, if "highLightIntensity_g" is not present, you cannot add it.  You also cannot delete parameters that the shader expects to be present.  Finally, some shader switches are here, we do not know why - assume you cannot change any parameters that start with "Switch_".
 4. Shader switches.  These tell the compiler how to configure the shader (what features are present or absent).  These cannnot be changed.
 5. UV Map Indices - These tell the shader which UV map to assign to which shader.  There are always 8 numbers, even if there are fewer than 8 textures.
-6. Unknown values - We do not know what these are for.
+6. Unknown values - We do not know what most of these are for.  lakovic has reported that for `unknown2`:
+    - The first number: 0 means opaque, 1 means transparent.
+    - The second number: 0 means double-sided, 1 means front-face culling, 2 means back-face culling.
 
 ## Modifying the material without changing it
 
