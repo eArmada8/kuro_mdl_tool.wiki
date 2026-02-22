@@ -97,7 +97,7 @@ There are 5 sections to each material:
 1. The shader itself, described by name.  "shader_name" and "str3" which seem to be identical.  In the case above, "chr_cloth" refers to a compiled version of chr_cloth.fx, which is generally in a binary file e.g. chr_cloth#a1b2c3d5.fxo.  We do *not* know which .fxo file corresponds to which shader configuration currently, but the game will hash the data in the .mdl and look up the correct .fxo file.  The 64-bit hash below the name is unique to kuro_mdl_tool and is used for finding and comparing shaders.
 2. The texture assignments.  Above you can see a base texture (chr5001_03.dds in texture slot 0), a normal map (chr5001_03_n.dds in texture slot 3), mask map (chr5001_03_q.dds in texture slot 7), and a gradient map (toon_cloth2.dds in texture_slot 9).
 3. Tuneable shader parameters.  The parameters themselves can be tuned by changing the numbers; however the parameters themselves cannot be changed.   For example, if "highLightIntensity_g" is not present, you cannot add it.  You also cannot delete parameters that the shader expects to be present.  Finally, some shader switches are here, we do not know why - assume you cannot change any parameters that start with "Switch_".
-4. Shader switches.  These tell the compiler how to configure the shader (what features are present or absent).  These cannnot be changed.
+4. Shader switches.  These tell the compiler how to configure the shader (what features are present or absent).  These cannot be changed.
 5. UV Map Indices - These tell the shader which UV map to assign to which shader.  There are always 8 numbers, even if there are fewer than 8 textures.
 6. Unknown values - We do not know what most of these are for.  lakovic has reported that for `unknown2`:
     - The first number: 0 means opaque, 1 means transparent.
@@ -172,7 +172,7 @@ Copy over `cloth_bright_npc` to Agnès' material_info.json, replacing `c03_wear_
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/01_04.png)
 
-You will also want to copy over the `uv_map_indices` and `unknown2` section at the bottom of the material.  Some of the `unknown2` values also function as switches.  For example, the first value is generally 0, but if set to 1 then the material will change from Alpha Opaque to Alpha Blend, independent of the `SWITCH_ALPHATEST`.  I have no idea why.
+You will also want to copy over the `uv_map_indices` and `unknown2` section at the bottom of the material.  Some of the `unknown2` values are known (and changeable) parameters, [see above](#understanding-materials).  For example, the first value is generally 0, but if set to 1 then the material will change from Alpha Opaque to Alpha Blend, independent of the `SWITCH_ALPHATEST`.
 
 This time, after I [compile the model](https://github.com/eArmada8/ed8pkg2gltf/wiki/Basic-Modding-Tutorial#re-compiling-the-model), the transparency is working!
 
@@ -238,7 +238,7 @@ The UV maps in the Kuro engine are a little quirky.  If you just pull a texture 
 
 ### Texture coordinate wrapping, mirroring, and other nonsense
 
-To make the life easier of 3D Modelers, texture coordinates can be off the texture, and the texture will repeat over and over again so that the coordinates will once again fall on the map.  This is advantageous so that, for example, the texture of the right hand and the left hand can be the same, and the texture map can be separate for each (instead of the two being right on top of each other.  For example, here is the map for Agnès's dress, which is 2_woman01_body79_03.vb:
+To make the life easier for 3D Modelers, texture coordinates can be off the texture, and the texture will repeat over and over again so that the coordinates will once again fall on the map.  This is advantageous so that, for example, the texture of the right hand and the left hand can be the same, and the texture map can be separate for each (instead of the two being right on top of each other.  For example, here is the map for Agnès's dress, which is 2_woman01_body79_03.vb:
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_02.png)
 
@@ -281,7 +281,7 @@ Therefore, if you really wanted to see what the texture should look like in Blen
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/material_tutorial_img/02_07.png)
 
-*Note: You do *not* need to re-create these node trees, unless for some reason you need to see the results in Blender.  I have only put them together for illustration purposes.  However, if you want to re-create the node tree, they can be found in the Add menu at the top of the Shader editor, right above the nodes.  Also, this node tree does not implement MixRBG to add the secondary UV.*
+*Note: You do *not* need to re-create these node trees, unless for some reason you need to see the results in Blender (or import the glTF file created by kuro_mdl_to_basic_gltf.py which will create the trees for you).  I have only put them together for illustration purposes.  However, if you want to re-create the node tree, they can be found in the Add menu at the top of the Shader editor, right above the nodes.  Also, this node tree does not implement MixRBG to add the secondary UV.*
 
 ```
 UV Map: Add -> Input -> UV Map
