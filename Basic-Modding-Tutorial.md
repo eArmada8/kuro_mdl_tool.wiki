@@ -11,7 +11,7 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 3. Download DarkStarSword's plugin [here](https://raw.githubusercontent.com/DarkStarSword/3d-fixes/master/blender_3dmigoto.py) (Right Click, Save As)
 4. [Install the plugin](https://www.youtube.com/watch?v=z2nvJzkwHHQ&t=360s) (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install, click the link for video.)
 5. Download the [Kuro MDL Tool](https://github.com/eArmada8/kuro_mdl_tool/releases).
-6. For NISA Daybreak / Daybreak II / Horizon, download [p3a_extract.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_extract.exe) and [p3a_archive.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_archive.exe).  For GungHo Trails in the Sky, download [sky_extract_pac.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/sky_extract_pac.exe).
+6. For NISA games (Daybreak / Daybreak II / Horizon / Ys X), download [p3a_extract.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_extract.exe) and [p3a_archive.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/p3a_archive.exe).  For GungHo games (Trails in the Sky 1st Chapter), download [sky_extract_pac.exe](https://github.com/eArmada8/kuro_dlc_tool/releases/download/v1.0.14/sky_extract_pac.exe).
 7. Run the included "install_python_modules.bat" batch file, which will install all necessary python libraries to use the toolset.
 8. Download [Kuro Tools](https://github.com/nnguyen259/KuroTools/releases), which we will use to read the t_name table.  (Kuro Tools comes with its own MDL editor!  Give it a try, although this tutorial is for my tool.)
 
@@ -25,9 +25,9 @@ Copy t_name.tbl into your KuroTools/scripts&tables folder.
 ```
 For CLE releases:  The tables are kept in {Kuro Game Folder}/f/table/
 
-For NISA release:  The tables are kept in {Kuro Game Folder}/table/ AFTER decompressing script_en.p3a (or script_eng.p3a in Horizon)
+For NISA release:  The tables are kept in {Kuro Game Folder}/table/ AFTER decompressing script_en.p3a in DB1/DB2, script_eng.p3a in Horizon, or script.p3a in Ys X for English Language.
 
-For GungHo Sky 1st:  The tables are kept in /table_en after decompressing {Sky 1st Game Folder}/pac/steam/table_en.pac
+For GungHo Sky 1st:  The tables are kept in /table_en after decompressing {Sky 1st Game Folder}/pac/steam/table_en.pac for English Language.
 ```
 Type ```cmd``` into the address bar and press enter to open the command line.
 
@@ -248,4 +248,4 @@ Congratulations on your third mod, you have made it to the end of the basic tuto
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/basic_tutorial_img/05_05.png)
 
-*Optional: Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in material_info.json, and repack chr5001.mdl.  It will look for the new texture file instead.  Note that for CLE Kuro 2, the filename length must be identical.  You can reassign chr5001_03.dds to chr5001_xx.dds, but not to chr5001_003.dds or the game will crash.*
+*Optional:* Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in material_info.json, and repack chr5001.mdl.  It will look for the new texture file instead.  Note that for CLE Kuro 2, the filename length must be identical.  You can reassign chr5001_03.dds to chr5001_xx.dds, but not to chr5001_003.dds or the game will crash.  Downgrading the MDL from v2 to v1 by editing `mdl_version.json` prior to importing will get around this restriction.
