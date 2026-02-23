@@ -10,45 +10,47 @@ Please understand that this is an advanced skill and you should already know how
 
 ## Unpacking the models
 
-First, [let's get the models we need](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model).  I'm going to get Shizuna (chr5117.mdl), which I will refer to as the recipient model.  Next, I will get Agnès's swimsuit (chr5001_c56.mdl), which I will refer to as the donor model.
+First, [let's get the models we need](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model).  I'm going to get Shizuna (chr5117.mdl), which I will refer to as the recipient model.  Next, I will get Agnès' swimsuit (chr5001_c56.mdl), which I will refer to as the donor model.
 
-Put both chr5117.mdl and chr5001_c56.mdl into a folder with kuro_mdl_export_meshes.py and lib_fmtibvb.py.  In the address bar, type ```cmd``` and press Enter to open up the command prompt.
+Put both chr5117.mdl and chr5001_c56.mdl into a folder with kuro_gltf_to_meshes.py, kuro_mdl_export_meshes.py, kuro_mdl_import_meshes.py, kuro_mdl_to_basic_gltf.py and lib_fmtibvb.py.
+
+*OPTIONAL:* I recommend using the command line to execute all the python commands, so you can see if there are error messages.  You will have needed to installed Python with the `Add python.exe to PATH` option when installing.  In the address bar, type `cmd` and press Enter to open up the command prompt.  (This is an old screenshot, kuro_gltf_to_meshes.py is missing but we will need it.)
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/01_01.png)
 
-Create .glb models by double-clicking kuro_mdl_to_basic_gltf.py or by typing ```python kuro_mdl_to_basic_gltf.py chr5001_c56.mdl``` and ```python kuro_mdl_to_basic_gltf.py chr5117.mdl``` into the command line.
+Create .glb models by double-clicking kuro_mdl_to_basic_gltf.py or by typing `python kuro_mdl_to_basic_gltf.py chr5001_c56.mdl` and `python kuro_mdl_to_basic_gltf.py chr5117.mdl` into the command line.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/01_02.png)
 
-We will also need the vertex group mapping (and material files), so we should also export the models using kuro_mdl_export_model.py.  Create .glb models by double-clicking kuro_mdl_export_model.py or by typing ```python kuro_mdl_export_model.py chr5001_c56.mdl``` and ```python kuro_mdl_export_model.py chr5117.mdl``` into the command line.
+We will also need the vertex group mapping (and material files), so we should also export the models using kuro_mdl_export_model.py.  Create .glb models by double-clicking kuro_mdl_export_model.py or by typing `python kuro_mdl_export_model.py chr5001_c56.mdl` and `python kuro_mdl_export_model.py chr5117.mdl` into the command line.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/01_02.png)
 
 ## Preparing the donor model for weight transfer
 
-Let's examine Agnès (the donor model) first.  Open Blender and import chr5001_c56.glb first (be sure to *always* use Bone Dir: Blender when)
+Let's examine Agnès (the donor model) first.  Open Blender and import chr5001_c56.glb first.  Be sure to *always* use Bone Direction to `Blender (best for re-importing)` when importing any .glb model that you intend to export again, [or the armature (skeleton) will be ruined](https://github.com/eArmada8/kuro_mdl_tool/wiki/Manipulating-the-skeleton#note-about-weight-painting-vs-modifying-the-skeleton).
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_01.png)
 
-Hide everything except her body.  Notice that it is all in a single mesh, but in the materials panel, you can see multiple materials.  These material assignments are the various submeshes.
+Hide everything except her body.  Notice that it is all in a single mesh, but in the Object Materials sidebar tab (right side of the screenshot, accessed by the red checkerboard sphere icon), you can see multiple materials (`cloth_white`, `rim_pale`, etc).  These material assignments define the various submeshes.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_02.png)
 
-First, we already know we don't want any part of the model that is not in this mesh, so we should remove everything else.  Select her body in Object Mode, then detach it from her skeleton rig (Object menu -> Parent -> Clear and Keep Transformation).
+First, we already know we don't want any part of the model that is not in this mesh, so we should remove everything else.  Select her body in Object Mode, then detach it from her armature (Object menu -> Parent -> Clear and Keep Transformation, or press `Alt-P`).
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_03.png)
 
-Go into the Modifiers panel, and delete the Armature modifier.  (Hover over the modifier and press `X`, or click the X button.)
-
-*NOTE: Using Clear and Keep Transformation (vs Clear), and then removing the Armature, is not important in this very specific tutorial where we have not posed the model before clearing parentage.  However, when porting models from another game where the idle pose is different (e.g. Ys to Kuro), you will want use Pose mode to align the skeletons, then keep the transformation as you clear the parentage and remove the armature modifier before clearing the vertex groups.  This is a good habit to do.*
+Go into the Object Modifiers sidebar tab (accessed by the blue wrench icon), and delete the Armature modifier.  (Hover over the modifier and press `X`, or click the X button.)
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_04.png)
 
-## Deleting the donor rig
+*NOTE: Using Clear and Keep Transformation (vs Clear), and then removing the Armature modifier, is not important in this very specific tutorial where we have not posed the model before clearing parentage.  However, when porting models from another game where the bind pose (a.k.a. T-pose) is different (*e.g.* Ys to Kuro), you will want use Pose mode to align the armatures.  If you try to keep the transformation as you clear the parentage but forget not remove the armature modifier, the model will snap back to the original bind pose as soon as you delete the armature or clear the vertex groups.  Thus, adherence to these steps is a good habit to develop.*
 
-*NOTE: The following steps to delete the rig and perform a clean-up can be delayed until later in the tutorial, because we will be examining the skeleton for bone relations.  But for completeness sake, the instructions are here.*
+## Deleting the donor armature
 
-You can now see that the body is separated from the model rig.  In the Outliner, right-click the base node--`world` in this case--and select Delete Hierarchy to delete the rest of the model.
+*NOTE: The following steps to delete the armature and perform a clean-up can be delayed until later in the tutorial, because we will be examining the armature for bone relations.  But for completeness sake, the instructions are here.*
+
+You can now see that the body is separated from the model armature.  In the Outliner, right-click the base node--`world` in this case--and select Delete Hierarchy to delete the rest of the model.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_05.png)
 
@@ -58,7 +60,7 @@ Run a clean-up to remove all the saved node names, materials, etc - otherwise Bl
 
 ## Separating the glTF mesh and removing unneeded parts
 
-Select her body mesh (now the only remaining object) and, in Edit Mode, separate the mesh by materials.  (Mesh menu -> Separate -> By Material, or press P)
+Select her body mesh (now the only remaining object) and, in Edit Mode, separate the mesh by materials.  (Mesh menu -> Separate -> By Material, or press `P`)
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_07.png)
 
@@ -80,27 +82,29 @@ If you are transferring from a completely different rig (*e.g.* Ys to Kuro), ano
 
 ## Preparing for manual weight transfer
 
-Now we need to evaluate the weight groups, to make sure the donor model meshes are compatible with the recipient skeleton.  We will do this for each mesh.  *Weight groups are assignments that bind the vertices to nodes on the skeleton.  These assignments **must** be correct, or the GPU will not know where to put the vertex in 3D space.*
+Now we need to evaluate the weight groups, to make sure the donor model meshes are compatible with the recipient armature.  We will do this for each mesh.  *Weight groups are assignments that bind the vertices to nodes on the skeleton.  These assignments **must** be correct, or the GPU will not know where to put the vertex in 3D space.*
 
 We will start with the swimsuit itself, mesh_body_c56.001.  We will be repeating all of these steps for every mesh we transfer.
 
 *NOTE: Most of the images below are from an older version of this tutorial, so the mesh names may be different.  For example, mesh_body_c56.001 will appear as 2_mesh_body_c56_00.vb.*
 
-Before scanning for missing groups, go ahead and delete any unneeded groups.  In object model, go to Object Data Properties (the upside down green triangle icon) on the side bar, vertex groups, and select Delete empty (unlocked) vertex groups (this is one of the plugins above).
+Before scanning for missing groups, go ahead and delete any unneeded groups.  In object model, go to Object Data Properties in the sidebar (accessed via the upside down green triangle icon) on the side bar, vertex groups, and select Delete empty (unlocked) vertex groups (this is one of the plugins linked at the top of the page).
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_11.png)
 
-Now, we will look for any vertex groups utilized by Agnès' swimsuit that is not available in Shizuna's skeleton.  Go to the same menu and select Lock groups using VGMap.  Select one of the recipient vgmaps *for the body mesh* from the backup folder - *if you used the -c option above then all the vgmaps should be identical.*  If not, you can select them all as I am doing here.  *Do not select the hair or shadow mesh maps!*
+Now, we will look for any vertex groups utilized by Agnès' swimsuit that is not available in Shizuna's armature.  Go to the same menu and select Lock groups using VGMap (this is the other plugin linked at the top of the page).  Select one of the recipient vgmaps *for the body mesh* from the backup folder - *all the body vgmaps should be identical if you used the default settings of kuro_mdl_export_meshes.py.*  If not, you can select them all as I am doing here.  *Do not select the hair or shadow mesh maps!*
   
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_12.png)
 
-Looking through the list, almost every bone is available from Shizuna's skeleton, but LeftKosiHimo01, LeftKosiHimo02, RightKosiHimo01, RightKosiHimo02, MuneRibon01 and MuneRibon02 are missing.  (These are physics bones, used for the swaying of the ribbons - they do not exist for Shizuna.)  We will have to remove those from the swimsuit model.
+Looking through the list, almost every bone is available from Shizuna's armature, but LeftKosiHimo01, LeftKosiHimo02, RightKosiHimo01, RightKosiHimo02, MuneRibon01 and MuneRibon02 are missing.  (These are physics bones, used for the swaying of the ribbons - they do not exist for Shizuna.)  We will have to remove those from the swimsuit model.
+
+*NOTE:* [In the next tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-with-new-physics-bones-and-adapted-animations), we will discuss how to transfer these bones and their physics instead of deleting them.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_13.png)
 
-In order to remove the missing weight groups, we will have to transfer their assignments to bones that are present on Shizuna.  For the animation to proceed correctly, we will transfer these groups to the nearest common ancestor (which is usually the parent).  We need to examine the skeletons of the donor (Agnès) and recipient (Shizuna).
+In order to remove the missing weight groups, we will have to transfer their assignments to bones that are present on Shizuna.  For the animation to proceed correctly, we will transfer these groups to the nearest common ancestor (which is usually the parent).  We need to examine the armatures of the donor (Agnès) and recipient (Shizuna).
 
-Looking at Agnès' skeleton, you can see that the parent of LeftKosiHimo01, LeftKosiHimo02, RightKosiHimo01, and RightKosiHimo02 is Hips, and the parent of MuneRibon01 and MuneRibon02 is Spine2.  Shizuna has both Hips and Spine2 (as does every model).  *Note: if you already deleted Agnès' skeleton, just import the model again temporarily.*
+Looking at Agnès' armature, you can see that the parent of LeftKosiHimo01, LeftKosiHimo02, RightKosiHimo01, and RightKosiHimo02 is Hips, and the parent of MuneRibon01 and MuneRibon02 is Spine2.  Shizuna has both Hips and Spine2 (as does every model).  *Note: if you already deleted Agnès' armature, just import the model again temporarily.*
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_14.png)
 
@@ -118,13 +122,13 @@ Unlock all the weight groups.  In the sidebar, click Modifier Properties (the wr
 
 Check in weight paint mode to make sure that Hips and Spine2 have received the weight.  Now it is safe to delete the weight groups.  Delete LeftKosiHimo01, LeftKosiHimo02, RightKosiHimo01, RightKosiHimo02, MuneRibon01 and MuneRibon02.
 
-Repeat for each mesh you are transferring.  So I did this 4 times in total, for mesh_body_c56, mesh_body_c56.001, mesh_body_c56.002, and mesh_body_c56.003.  (mesh_body_c56.002 and mesh_body_c56.003 did not require any weight group removal at all, and mesh_body_c56 required removal of Tai01.)
+Repeat for each mesh you are transferring.  So I did this 4 times in total, for mesh_body_c56, mesh_body_c56.001, mesh_body_c56.002, and mesh_body_c56.003.  (mesh_body_c56.002 and mesh_body_c56.003 did not require any weight group removal at all, and mesh_body_c56 required transfer of Tai01 to Spine2.)
 
 *Optional:* To keep things simple, I will rejoin all the meshes back together into a single mesh.  Select them all, and join them (Object menu -> Join, or press Ctrl-J).
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_19.png)
 
-This is a good time to take note of the submeshes you are transferring, and the materials they use.  In the materials panel, you can see that our model uses `body_skin`, `cloth_white`, `rim_pale` and `metal`.
+This is a good time to take note of the submeshes you are transferring, and the materials they use.  In the Object Materials sidebar tab, you can see that our model uses `body_skin`, `cloth_white`, `rim_pale` and `metal`.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_20.png)
 
@@ -132,11 +136,11 @@ We need to resolve any material conflicts.  Examine `chr5117/material_info.json`
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_21.png)
 
-*NOTE:* Be sure to [delete Agnès' skeleton and perform a clean-up](#deleting-the-donor-rig) if you have not already done so.
+*NOTE:* Be sure to [delete Agnès' armature and perform a clean-up](#deleting-the-donor-armature) if you have not already done so.  It is *critical* that you delete the armature and perform the clean-up before importing Shizuna's model, or Shizuna's armature will have numerous nodes automatically renamed, ruining the armature!
 
 ## Weight Transfer
 
-Now let's prepare Shizuna's model to receive the donor mesh from Agnès.  Go ahead and import Shizuna's model (chr5117.glb).  *BE SURE TO USE Bone Dir: Blender!*  Here I have hidden all of Shizuna's model except for her body.
+Now let's prepare Shizuna's model to receive the donor mesh from Agnès.  Go ahead and import Shizuna's model (chr5117.glb).  *BE SURE TO USE Bone Direction to Blender (best for re-importing)!*  Here I have hidden all of Shizuna's model except for her body.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/03_01.png)
 
@@ -176,7 +180,7 @@ In object mode, in the Outliner, select the donor mesh mesh_body_c56 (click) the
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/03_09.png)
 
-mesh_body_c56 is now gone from the Outliner, and all of its data has been transfered into mesh_bodyRe02.  ***Be absolutely sure you merged in the correct direction! A->B is NOT the same as B->A!***
+mesh_body_c56 is now gone from the Outliner, and all of its data has been transferred into mesh_bodyRe02.  ***Be absolutely sure you merged in the correct direction! A->B is NOT the same as B->A!***
 
 ## Exporting the model as glTF and extracting model data from glTF
 
@@ -196,7 +200,7 @@ Drag your newly exported chr5117.glb onto kuro_gltf_to_meshes.py, or preferably 
 
 ## Copying materials from the donor model (textures and shaders)
 
-Be sure to read my detailed discussion on materials [here](https://github.com/eArmada8/kuro_mdl_tool/wiki/Modifying-materials-(textures-and-shaders))).
+Be sure to read my detailed discussion on materials [here](https://github.com/eArmada8/kuro_mdl_tool/wiki/Modifying-materials-(textures-and-shaders)) to better understand these steps.
 
 Now we need to edit the metadata and assign the materials.  Remember the file we saved, `material_info.json`?  We need to add the materials from Agnès' swimsuit.  Remember above we determined that we are adding meshes using `body_skin`, `cloth_white`, `rim_pale` and `metal`.  Again, we will just use Shizuna's `body_skin`. 
 
@@ -235,7 +239,7 @@ You do not need to delete the old materials (although you may, if you wish).  As
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/05_03.png)
 
-We will still need to properly bond the neck to the head and fix all the materials including textures, but the weight transfer was successful!  *If your weight transfer is not successful, do not attempt to keep going.  Go back, fix your meshes, then return.*
+We will still need to properly bond the neck to the head, but the weight transfer was successful!  *If your weight transfer is not successful, do not attempt to keep going.  Go back, fix your meshes, then return.*
 
 ## Connecting the recipient and donor meshes
 
@@ -314,6 +318,8 @@ Go into X-Ray mode (Alt Z), and use Circle Select (Press C) to select all the ve
 Finally, when you are done, delete the duplicate head.  You don't want that in the final model.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/04_16.png)
+
+*NOTE:*  In the screenshot above, I just selected all the faces of the head and deleted them, but you can also use Separate by Materials to quickly separate the two, and then just delete your duplicate head in Object Mode.
 
 # Finishing up
 
