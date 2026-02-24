@@ -78,7 +78,7 @@ Delete any parts of the meshes that you do not intend to transfer.  I will be ge
 
 For this mod, where the two skeletons are very similar because both Agnès and Shizuna are females in the same game, manual weight transfer will absolutely be the best method.  We will explore this method first, [below in the next section](#Preparing-for-manual-weight-transfer).
 
-If you are transferring from a completely different rig (*e.g.* Ys to Kuro), another option is automatic weight transfer, which we will discuss below.
+If you are transferring from a completely different rig (*e.g.* Ys to Kuro), another option is automatic weight transfer, which we will discuss [below](#automatic-weight-transfer-as-an-alternative-method).
 
 ## Preparing for manual weight transfer
 
@@ -128,6 +128,8 @@ Repeat for each mesh you are transferring.  So I did this 4 times in total, for 
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_19.png)
 
+## Notes on donor materials
+
 This is a good time to take note of the submeshes you are transferring, and the materials they use.  In the Object Materials sidebar tab, you can see that our model uses `body_skin`, `cloth_white`, `rim_pale` and `metal`.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_20.png)
@@ -166,7 +168,7 @@ For the ribbon, do a partial delete in edit mode.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/03_06.png)
 
-Join the remaining meshes back together
+Join the remaining meshes back together.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/03_07.png)
 
@@ -321,8 +323,76 @@ Finally, when you are done, delete the duplicate head.  You don't want that in t
 
 *NOTE:*  In the screenshot above, I just selected all the faces of the head and deleted them, but you can also use Separate by Materials to quickly separate the two, and then just delete your duplicate head in Object Mode.
 
-# Finishing up
+## Finishing up
 
 [Pack and test your new model](#exporting-the-model-as-gltf-and-extracting-model-data-from-gltf).  If all went well, you have a new mod!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/06_01.png)
+
+## Automatic weight transfer as an alternative method
+
+The above tutorial is built around transferring one model to a very similar model from the same game.  But what if you want to transfer a model with a completely different skeleton?  An alternative method can be used when the vertex groups (weights) do not match at all.
+
+First though, you will need to sculpt the donor body so that it matches the recipient body.  This is beyond the scope of this tutorial; there are many tutorials on Blender sculpting you can reference.  I will just transfer the same model (Agnès' DLC swimsuit to Shizuna).
+
+*NOTE: This section of the tutorial expects you to be familiar with the process above.  Not every step will be shown, only steps that differ from above.*  For reference, this section replaces the [Preparing for manual weight transfer](#preparing-for-manual-weight-transfer) section.
+
+For this method, we will not attempt to figure out which groups are missing and which are present.  Often when doing a mod like this, *none* of the groups match, making the exercise futile.  We will start by deleting *every group* from the donor mesh.  In Object Data Properties, under Vertex Groups, select Delete All Groups.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_01.png)
+
+We will need a compatible mesh to transfer the weights from.  While we could use Shizuna's body, it has a lot of details that will affect our weights.  In this case, we will use her shadow mesh (`mesh_shadow`) instead.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_02.png)
+
+We will want to remove her hair and jacket, leaving only her body.  Duplicate the shadow mesh; we will use the duplicate to do the transfer since we will be altering the mesh.  (Although you may want to remove the jacket in the final shadow!)
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_03.png)
+
+As stated above, the vertices of each face are separate, which is a pain.  Because we will not be using this mesh in-game, we can do merge by distance to fuse all the overlapping vertices together; this will make selection much simpler.  (In Edit Mode, Mesh menu -> Merge -> By Distance, or press `M`)
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_04.png)
+
+Select some of the jacket and hair (and the flaps of the jacket below).  Then use Select More repeatedly until you have selected all of the hair and jacket.  (Select Menu -> Select More/Less -> More or press `Ctrl Numpad +`)  You may need to use circle select to grab more non-contiguous faces and then repeat Select More again.)
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_05.png)
+
+Delete her hair and jacket.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_06.png)
+
+Now that we have removed the unneeded details, only the body shape will contribute vertex group weighting.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_07.png)
+
+When we unhide the donor body, we can see the overlap is pretty good.  This is a good time to improve fit with sculpting if desired.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_08.png)
+
+Select the donor body in Object Mode, and switch to Weight Paint Mode.  The donor body should have a color now (blue, assuming you have not yet assigned any weight).  The shadow body is still grey.  Click on the shadow body in the Outliner, so that now it is outlined in red.
+
+Transfer weights (Weights menu -> Transfer Weights).
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_09.png)
+
+By default, it transfers one group at a time, which is not what we want.  Change Source Layers Select to `By Name`.  For Vertex Mapping, you can play with the options, but for most transfers, you will want `Nearest Face Interpolated`.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_10.png)
+
+We are not merging this mesh into the shadow; we are merging it into the body.  Therefore we need to get rid of any extra weight groups (and potentially do the steps above to get rid of weight groups by reassigning to the nearest common ancestor).  In Object Data Properties -> Vertex Groups, select Delete empty (unlocked) vertex groups.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_11.png)
+
+Just as above, use Lock groups using VGMap and select Shizuna's body mesh vgmaps.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/02_12.png)
+
+Scrolling up and down, we can see that there are no unlocked groups and weight transfer is done!
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_12.png)
+
+You can return to [Notes on donor materials](#notes-on-donor-materials) above and continue the tutorial.
+
+After applying materials, joining the donor mesh to Shizuna's `mesh_bodyRe02` mesh, and exporting, I loaded the model into the game to find a working model!  This screenshot is taken before the final fusing of the head to the neck, but already I can see the animation looks quite good for an automatic transfer.
+
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/transfer_tutorial_img/07_13.png)
