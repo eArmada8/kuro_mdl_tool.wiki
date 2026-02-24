@@ -1,6 +1,6 @@
 ### Importing animations into Blender
 
-Blender's glTF import tool a little idiosyncratic, which means there are a few steps to getting animations into Blender successfully.  Also, as far as I can tell, there is no easy way to merge a model and an animation for that model in Blender, so we will use my included tool for this step.
+Blender's glTF import tool a little idiosyncratic, which means there are a few steps to getting animations into Blender successfully.
 
 You want to know how to get a model into Blender and through the unpack-repack process in the first place.  Please try [this tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial) at least once (the unpack and repack steps), then come back.
 
