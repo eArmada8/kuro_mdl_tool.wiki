@@ -6,7 +6,7 @@
 
 *Photo Credit: fakecheng*
 
-So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another).  For this tutorial, I will actually be using fakecheng's amazing fan recreation of Renne's exclusive Grim Kitty DLC (with permission), since the original is not available to PC gamers.
+So today we are going to explore an alternate way to port a costume, where we move parts of the skeleton from one character to another.  It is expected that you have already done [the previous tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another).  For this tutorial, I will actually be using fakecheng's amazing fan recreation of Renne's exclusive Grim Kitty DLC (with permission), since the original is not available to CLE PC gamers.
 
 If we want to port Judith's Grimcat outfit to other characters, such as Renne, we would have to deal with the lack of tail bones on every other character.
 
@@ -97,59 +97,31 @@ The tail bones have now been attached to Renne's skeleton!
 
 ## Transferring meshes from the donor to the recipient
 
-For this step, we will transfer Judith's entire body mesh to Renne's body mesh.  (*I have not found a quick way to transfer individual submeshes, but it does not matter.  This method is very fast and foolproof.*)
+This is a good time to rename `Renne` back to `Armature`, since we will be exporting this model back to the game.
 
-Go into Object mode.  Click on Judith's body mesh (chr5007_c03_setup1), then ctrl-click on Renne's body mesh (chr5114_c10_setup02).  Judith's body should be outlined in red, Renne's body in orange.  Join the meshes.  (Object Mode -> Object Menu -> Join, or Ctrl-J).  Be sure you joined Judith's body to Renne's body, and *not* Renne's body to Judith's body!  (Order matters!)  In the outliner, only the name of Renne's body mesh should remain, *not* the name of Judith's body.
+The following steps are similar to the prior tutorial, [Transferring a costume from one character to another](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another)
 
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_04.png)
+[Use Separate by materials in Edit Mode](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#separating-the-gltf-mesh-and-removing-unneeded-parts) to separate Judith's body, `chr5007_c03_setup1`, into submeshes.  Delete the head components, `face`, `eyes`, `eyes_add` and `face_rip`.  (They will be `face.001`, `eyes.001`, `eyes_add.001` and `face_rip.001`, respectively, because the original names belong to Renne's model.)  Re-join the meshes we are keeping.
 
-Note that Renne's body mesh has changed from 10 submeshes to 18 submeshes.
+[Unparent the mesh from Judith's armature and remove its armature modifier.  Delete Judith's armature and do a recursive cleanup.](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#preparing-the-donor-model-for-weight-transfer)
 
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_05.png)
+Again, we will use Renne's `body_skin` instead of the duplicated one, so use the dropdown material selector and change `body_skin.001` to `body_skin`.  (Do NOT simply rename `body_skin.001` to `body_skin`, or Blender will automatically rename `body_skin` to `body_skin.001` at the same time to resolve the duplication conflict.)
 
-Select Judith (whatever is left of her) and Delete Hierarchy to remove the remainder of the model.  When you export, you want to export only a single model, since the game (and my scripts) only accept single models.
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_01.png)
 
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_06.png)
+We can now see the three materials we will need to add, `g_add`, `g_metal` and `g_titu`.
 
-After making appropriate backups, export as chr5114_c10.glb, overwriting the original (File menu -> Export -> glTF 2.0). Turn on Tangents export (Geometry -> Mesh -> Tangents).
+Use Separate by materials in Edit Mod to separate Renne's body, `chr5114_c10_setup02`, into submeshes.  Delete all the components *except* for the head (keep `face`, `eyes`, `eyes_add` and `face_rip` and delete everything else).  
 
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_07.png)
+Join Judith's body to Renne's body mesh (which is currently only her head).
 
-Remember when we emptied Renne's folder of every file except her materials?  It is time to fill that folder with the assets from chr5114_c10.glb.  We want to have complete .vgmaps for this next step, so edit kuro_gltf_to_meshes.py and change line 25 ```complete_vgmaps_default``` to True.
+![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_02.png)
 
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_08.png)
-
-From the command line, run kuro_gltf_to_meshes.py on your new .glb file.  ```python kuro_gltf_to_meshes.py chr5114_c10.glb```  (Or you can double click kuro_gltf_to_meshes.py and it will attempt to work on every .glb file it finds.  Just skip Judith's when it asks.)
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/03_09.png)
-
-## Finishing the model
-
-From here we will be returning to the original techniques with the prior tutorials.  Save your work in Blender, and open a new file / workspace.  [Import your new meshes, inspect them, and delete the meshes you do not need](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-mesh-delete).  I do not need 00-05 (Renne's prior body) or 14-17 (Judith's head), so I deleted the files in a manner identical to the basic tutorial.  (I deleted chr5114_c10_setup02_00.vb, chr5114_c10_setup02_01.vb, and so on.)
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_01.png)
-
-There is still work to do, changing texture colors, bonding the head to the neck, customizing the model, etc.  However, now is a good time to make sure our model works.
-
-The MDL cannot be re-compiled until materials are assigned to all existing meshes.  Open ```chr5114_c10/mesh_info.json``` in a JSON editor.  Note that meshes chr5114_c10_setup02_06 through chr5114_c10_setup02_09 are originals from Renne, and the materials needed are already in Renne's ```chr5114_c10/material_info.json```; however chr5114_c10_setup02_10 through chr5114_c10_setup02_13 come from Judith and are new to Renne.  Further, Judith's ```body_skin``` has been renamed by Blender to ```body_skin.001``` because models cannot have duplicate materials.
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_02.png)
-
-We need to move ```body_skin```, ```g_add```, ```g_metal```, and ```g_titu``` from Judith to Renne's ```chr5114_c10/material_info.json```.  Open Renne's ```chr5007_c03/material_info.json``` and copy the entries to ```chr5114_c10/material_info.json```  Make sure to rename Judith's ```body_skin``` to ```body_skin.001```.
-
-*NOTE: All the changes necessary are in material_info.json.  **Do not edit mesh_info.json!**  The import script will skip over entries with missing .fmt/.ib/.vb files automatically.  Removing the entries from mesh_info.json will confuse the import script, which counts from the first entry to the last - as implied by the name, ```id_referenceonly``` is ignored and is only for your reference.*
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_03.png)
-
-After adding the materials to material_info.json, we can now [rebuild the mdl with kuro_mdl_import_meshes.py](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#re-compiling-the-model).
-
-![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_04.png)
+Again, while we still need to fuse her head to the neck, [this is a good time to do another recursive clean and export the model to check in the game](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#exporting-the-model-as-gltf-and-extracting-model-data-from-gltf).  Remember to [copy over materials](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#copying-materials-from-the-donor-model-textures-and-shaders) first (`g_add`, `g_metal` and `g_titu`).
 
 If you followed every step correctly, you should now have a working model!
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/04_05.png)
-
-*NOTE:* Sometimes the new skeleton from Blender has inconsistencies with the original Falcom model.  I have seen problems mostly with locators (for example, the character is holding a weapon in the wrong place).  In some severe cases attachments may not work at all (for example, Judith's sunglasses might disappear).  If this happens, use [this script](https://raw.githubusercontent.com/eArmada8/kuro_mdl_tool/refs/heads/master/misc/kuro_replace_new_skeleton_json_w_old_values.py) to copy all the original Falcom values from the original skeleton back to the new skeleton.  When you run the script, it will first ask you for the new skeleton.json that you made using kuro_gltf_to_meshes.py.  Just drag the file into the window, and press Enter.  Then it will ask you for the original skeleton.json you got from kuro_mdl_export_meshes.py.  Drag that file into the window and press Enter.  It will then copy all the original Falcom data from the original skeleton.json into the new skeleton.json, while preserving your new bones!
 
 It is now time to finish the model, by [connecting the head to the neck](https://github.com/eArmada8/kuro_mdl_tool/wiki/Transferring-a-costume-from-one-character-to-another#connecting-the-recipient-and-donor-meshes), [changing textures](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#basic-texture-replacement), etc.  However, fakecheng has already made this mod, and even did body sculpting, added the eye mask, changed the shape of the ears, everything.  So here is the finished model!
 
@@ -159,7 +131,7 @@ It is now time to finish the model, by [connecting the head to the neck](https:/
 
 The tail in the above photo is still straight and without any motion.  We need to edit the dynamic parameters, which are in the model configuration files (.json in Kuro 1, .mi in Kuro 2).  I [obtained](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model) chr5007_c03.mi and chr5114_c10.mi.  Use cle_decrypt_decompress.py to decrypt and decompress them.  Despite the .mi extension, they are JSON files and can be edited in a JSON editor.
 
-The section we want from chr5007_c03.mi is in the ```DynamicBone``` section.  Grab the final entry, which has all the tail bones, and transfer it to the ```DynamicBone``` section of chr5114_c10.mi.  Also, if the bones you are transferring have entries in ```DynamicBoneCollider```, you can transfer those too (our model does not).
+The section we want from chr5007_c03.mi is in the `DynamicBone` section.  Grab the final entry, which has all the tail bones, and transfer it to the `DynamicBone` section of chr5114_c10.mi.  Also, if the bones you are transferring have entries in `DynamicBoneCollider`, you can transfer those too (our model does not).
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/05_01.png)
 
@@ -218,13 +190,13 @@ python kuro_mdl_import_animation.py chr5114_m_wait2_st.mdl
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/06_02.png)
 
-add_ani_bones.py has a few options that you can use.  -b is required, and tells the script the base bone you want to transfer.  Since we specified ```-b Tail_01```, it will take Tail_01 (and all of its descendants, e.g. Tail_02, Tail_03, etc) and transfer them from Judith's Hips to Renne's Hips (Hips is the parent of Tail_01).  You can use -b more than once; for example to transfer FS01 and BS01 (skirt bones) you would use ```python add_ani_bones.py -b FS01 -b BS01 donor.glb recipient.glb``` and so on.  *Using -b more than once is necessary when the two base bones are not part of the same tree.  FS01 is a child of Hips, and BS01 is a child of Hips.  Neither is a descendant of the other.*
+add_ani_bones.py has a few options that you can use.  `-b` is required, and tells the script the base bone you want to transfer.  Since we specified `-b Tail_01`, it will take Tail_01 (and all of its descendants, e.g. Tail_02, Tail_03, etc) and transfer them from Judith's Hips to Renne's Hips (Hips is the parent of Tail_01).  You can use -b more than once; for example to transfer FS01 and BS01 (skirt bones) you would use `python add_ani_bones.py -b FS01 -b BS01 donor.glb recipient.glb` and so on.  *Using -b more than once is necessary when the two base bones are not part of the same tree.  FS01 is a child of Hips, and BS01 is a child of Hips.  Neither is a descendant of the other.*
 
-Ordinarily the script will adjust the start time and the length of the donor animation to match the recipient animation.  -s tells it to leave the start time as is, and -l tells the script to keep the length (playback speed) the same.  Notice that I used -l above - Judith's transitions are longer than Renne's, so the default setting will cause the tail whip to speed up since the script will shorten the playtime.  Instead, I allow the tail to keep waving even after Renne has stopped transitioning.  You may have noticed this warning:
+Ordinarily the script will adjust the start time and the length of the donor animation to match the recipient animation.  `-s` tells it to leave the start time as is, and `-l` tells the script to keep the length (playback speed) the same.  Notice that I used `-l` above - Judith's transitions are longer than Renne's, so the default setting will cause the tail whip to speed up since the script will shorten the playtime.  Instead, I allow the tail to keep waving even after Renne has stopped transitioning.  You may have noticed this warning:
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/06_03.png)
 
-It would have said True instead if I allowed it to adjust the playback speed.  You may need to experiment to find the best outcome.
+It would have said True instead if I allowed it to adjust the playback speed.  You may need to experiment to find the best outcome.  (Sometimes I find that `-l` results in stuttering, so YMMV - try multiple settings!)
 
 Now Renne has a nice whip to her tail when idling!
 
@@ -234,13 +206,13 @@ Now Renne has a nice whip to her tail when idling!
 
 We could simply replace chr5114_c10.mdl with this model, but it is nice when we can have a new, selectable costume.  Let's make one.
 
-*All the following screenshots are in Chinese - I intend to replace them with English language screenshots when this game comes out in English.*
-
 For Renne's Grim Kitty costume, we actually do not need to make a new costume item, because an empty item already exists (CLE did not bother to change the tables.)  But to make a new one, the steps are exactly the same.
+
+*NOTE:  My [Kuro DLC Tools](https://github.com/eArmada8/kuro_dlc_tool) automates most of this workflow, but I'm keeping this documentation in case it comes in handy someday.*
 
 Using [KuroTools](https://github.com/nnguyen259/KuroTools/releases) in the same manner as the [basic modding tutorial](https://github.com/eArmada8/kuro_mdl_tool/wiki/Basic-Modding-Tutorial#obtaining-and-decompiling-a-model), decompile t_item.tbl and t_costume.tbl.  (They are in different places in Kuro 1 and Kuro 2, but in general look in either {Kuro Game Folder}/f/table/ or {Kuro Game Folder}/{language}/f/table/ for the files.)  You should now have t_item.json and t_costume.json.
 
-In t_item.json, find an unused item id, and insert a new item in the ```ItemTableData``` section.  For example, here is the Grim Kitty item that we could insert, if it were not already there.
+In t_item.json, find an unused item id, and insert a new item in the `ItemTableData` section.  For example, here is the Grim Kitty item that we could insert, if it were not already there.
 
 ```
 				{
@@ -313,10 +285,10 @@ In t_item.json, find an unused item id, and insert a new item in the ```ItemTabl
 				},
 ```
 
-```id``` should be unique to the table.  ```character_restriction``` should be the character id of Renne (19), you can find the correct id from t_name.tbl which we decompiled in the basic tutorial.  ```text2``` should be "2",
-```category``` should be 17, and ```subcategory``` should be 15 (Kuro 1) or 16 (Kuro 2 / Kai), as far as I can tell (I may be wrong).  Set ```name``` and ```description``` to whatever you want.  I believe the 5th-8th bytes is the sort order variable as an [integer in Little Endian](https://www.save-editor.com/tools/wse_hex.html) (```CA 08 00 00``` is 2250 in decimal) although I have not experimented enough to find out.  Leave it alone, or try changing it.
+`id` should be unique to the table.  `character_restriction` should be the character id of Renne (19), you can find the correct id from t_name.tbl which we decompiled in the basic tutorial.  `text2` should be "2",
+`category` should be 17, and `subcategory` should be 15 (Kuro 1) or 16 (Kuro 2 / Kai), as far as I can tell (I may be wrong).  Set `name` and `description` to whatever you want.  I believe the 5th-8th bytes is the sort order variable as an [integer in Little Endian](https://www.save-editor.com/tools/wse_hex.html) (`CA 08 00 00` is 2250 in decimal) although I have not experimented enough to find out.  Leave it alone, or try changing it.
 
-In t_costume.tbl, we will tie the item we created to our costume.  Edit t_costume.json, and insert a new costume attachment in the ```CostumeParam``` section.  Here is the sample entry, again for Grim Kitty:
+In t_costume.tbl, we will tie the item we created to our costume.  Edit t_costume.json, and insert a new costume attachment in the `CostumeParam` section.  Here is the sample entry, again for Grim Kitty:
 
 ```
 				{
@@ -334,15 +306,15 @@ In t_costume.tbl, we will tie the item we created to our costume.  Edit t_costum
 				},
 ```
 
-Again, it already exists, but if it did not, we would make an entry just like it.  Copy an entry from your character, and change ```shrt2``` to your new item id number (2725 in our example).  ```name``` should be your new, unique costume name.  chr5114_c65.mdl and chr5114_c65.mi will be our new, unique costume, so ```name``` will be chr5114_c65.
+Again, it already exists, but if it did not, we would make an entry just like it.  Copy an entry from your character, and change `shrt2` to your new item id number (2725 in our example).  `name` should be your new, unique costume name.  chr5114_c65.mdl and chr5114_c65.mi will be our new, unique costume, so `name` will be chr5114_c65.
 
 The item now exists (and you can use my Cheat Engine table to give it to yourself).  However, it would still be nice to be able to obtain it in game.  I have not yet figured out the rules to the DLC table, so I will eventually update this.  But the simplest method that most modders currently use is to add it to a shop.  Edit t_shop.tbl.
 
-Under the ```ShopInfo``` section, you can see that the newsstand in the beginning of the game is shop 20, and the shop inside the restaurant is shop 23.  (The restaurant is also listed as shops 21 and 22, which is confusing.  I suggest using the newsstand.)
+Under the `ShopInfo` section, you can see that the newsstand in the beginning of the game is shop 20, and the shop inside the restaurant is shop 23.  (The restaurant is also listed as shops 21 and 22, which is confusing.  I suggest using the newsstand.)
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/07_01.png)
 
-Go to the ```ShopItem``` section, and add a new entry.  I put ```shop_id``` as 20 for the newsstand, and ```item_id``` as 2725 for the Grim Kitty costume.
+Go to the `ShopItem` section, and add a new entry.  I put `shop_id` as 20 for the newsstand, and `item_id` as 2725 for the Grim Kitty costume.
 
 ![](https://github.com/eArmada8/kuro_mdl_tool/blob/master/doc/physics_tutorial_img/07_02.png)
 
