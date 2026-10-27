@@ -34,26 +34,34 @@ Looking in metadata.json, we can see the material "cloth_wight".  Note that kuro
             {
                 "texture_image_name": "chr5001_03",
                 "texture_slot": 0,
+                "unk_00": -1,
                 "wrapS": 1,
-                "wrapT": 0
+                "wrapT": 0,
+                "unk_03": 0
             },
             {
                 "texture_image_name": "chr5001_03_q",
                 "texture_slot": 7,
+                "unk_00": -1,
                 "wrapS": 1,
-                "wrapT": 0
+                "wrapT": 0,
+                "unk_03": 0
             },
             {
                 "texture_image_name": "chr5001_03_n",
                 "texture_slot": 3,
+                "unk_00": -1,
                 "wrapS": 1,
-                "wrapT": 0
+                "wrapT": 0,
+                "unk_03": 0
             },
             {
                 "texture_image_name": "toon_cloth2",
                 "texture_slot": 9,
+                "unk_00": -1,
                 "wrapS": 2,
-                "wrapT": 2
+                "wrapT": 2,
+                "unk_03": 0
             }
         ],
         "shaders": [
@@ -71,37 +79,67 @@ Looking in metadata.json, we can see the material "cloth_wight".  Note that kuro
 ...
         "uv_map_indices": [
             0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-        ],
-        "unknown1": [
-            0,
-            0
-        ],
-        "unknown2": [
-            0,
+            1,
             2,
+            3,
+            4,
+            5,
             6,
-            0.0,
+            7
+        ],
+        "color_indices": [
+            0,
             1
-        ]
+        ],
+        "misc_flags": {
+            "alpha_blend_mode": 0,
+            "face_cull_mode": 2,
+            "material_flags": 6,
+            "alpha_sort_depth_bias": 0.0,
+            "build_flags": 1
+        }
     },
 ```
 
-There are 5 sections to each material:
-1. The shader itself, described by name.  "shader_name" and "str3" which seem to be identical.  In the case above, "chr_cloth" refers to a compiled version of chr_cloth.fx, which is generally in a binary file e.g. chr_cloth#a1b2c3d5.fxo.  We do *not* know which .fxo file corresponds to which shader configuration currently, but the game will hash the data in the .mdl and look up the correct .fxo file.  The 64-bit hash below the name is unique to kuro_mdl_tool and is used for finding and comparing shaders.
+There are 7 sections to each material:
+1. The shader itself, described by name.  "shader_name" and "str3" which seem to be identical ("str3" is technically the technique code to the rendering engine, and helps determine the .fxo shader used in certain games).  In the case above, "chr_cloth" refers to a compiled version of chr_cloth.fx, which is generally in a binary file e.g. chr_cloth#39d2b1b3.fxo.  We do *not* know which .fxo file corresponds to which shader configuration currently, but the game will hash the data in the .mdl and look up the correct .fxo file.  The 64-bit hash below the name is unique to kuro_mdl_tool and is used for finding and comparing shaders.
 2. The texture assignments.  Above you can see a base texture (chr5001_03.dds in texture slot 0), a normal map (chr5001_03_n.dds in texture slot 3), mask map (chr5001_03_q.dds in texture slot 7), and a gradient map (toon_cloth2.dds in texture_slot 9).
 3. Tuneable shader parameters.  The parameters themselves can be tuned by changing the numbers; however the parameters themselves cannot be changed.   For example, if "highLightIntensity_g" is not present, you cannot add it.  You also cannot delete parameters that the shader expects to be present.  Finally, some shader switches are here, we do not know why - assume you cannot change any parameters that start with "Switch_".
 4. Shader switches.  These tell the compiler how to configure the shader (what features are present or absent).  These cannot be changed.
-5. UV Map Indices - These tell the shader which UV map to assign to which shader.  There are always 8 numbers, even if there are fewer than 8 textures.
-6. Unknown values - We do not know what most of these are for.  lakovic has reported that for `unknown2`:
-    - The first number: 0 means opaque, 1 means transparent.
-    - The second number: 0 means double-sided, 1 means front-face culling, 2 means back-face culling.
+5. UV Map Indices - These tell the shader which UV map to assign to which shader.
+6. Vertex Color Indices - These tell the shader which vertex color semantic to assign to which shader.
+7. Misc flags - See next section.
+
+## Misc flags options
+These are the known options for the `misc_flags` section of the material parameters - note that some of these are AI-derived and unconfirmed, and not every option is available in every game.  Also note that while these can be changed, they may change which .fxo files are loaded (specifically Casts Shadow and Tessellation).  Consequently, be sure that the .fxo files you are referencing exist.
+- Alpha blend mode (see [Wikipedia](https://en.wikipedia.org/wiki/Blend_modes) for an explanation)
+  - 0: Opaque
+  - 1: Alpha blend
+  - 2: Additive
+  - 3: Multiply
+  - 4: Subtractive
+  - 5: Screen
+- Face cull mode (see [Learn OpenGL website](https://learnopengl.com/Advanced-OpenGL/Face-culling) for an explanation)
+  - 0: Double-sided
+  - 1: Backface culling (common)
+  - 2: Frontface culling (not common)
+- Material flags (bitmask - add numbers together)
+  - 1: Casts shadows
+  - 2: Depth test on (see [Learn OpenGL website](https://learnopengl.com/Advanced-OpenGL/Depth-testing) for an explanation) - generally enabled for both opaque and alpha blend materials
+  - 4: Depth write on (see [Learn OpenGL website](https://learnopengl.com/Advanced-OpenGL/Depth-testing) for an explanation) - generally enabled for opaque and disabled for alpha blend materials
+  - 8: Used by Sky 2nd to skip dither-disable variant?? unknown
+  - 16: Alternate shadow render mode? (relevant only if bit 1 - casts shadows is also set)
+  - 32: Tessellation (this changes the .fxo file)
+- Sort depth bias for translucency
+  - A manual value for alpha blending that gets added to camera distance.  Larger numbers are "farther" from the camera and are rendered first, and meshes with smaller numbers are drawn on top of larger numbers.  Opaque materials are always set to 0 (this is not used for opaque materials, which may be counter intuitive because opaque is the "farthest").
+- Build flags (also bitmask)
+  - 0: Unskinned shader only
+  - 1: Skinned shader only
+  - 2: Prevent merge into instanced branch (K2+)
+  - 4: Skinned and unskinned shader (apparently this is actually a different set, not just 0 and 1 together)
+  - 8: Put in alpha blend sort range (K2+, leave off for opaque)
+  - 16: No shader, no parameter (no idea what this is used for)
+  - 0x200000: Enable fur shell count (K2+, again no idea what this is used for))
 
 ## Modifying the material without changing it
 
