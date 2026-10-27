@@ -111,7 +111,7 @@ There are 7 sections to each material:
 7. Misc flags - See next section.
 
 ## Misc flags options
-These are the known options for the `misc_flags` section of the material parameters - note that some of these are AI-derived and unconfirmed, and not every option is available in every game.  Also note that while these can be changed, they may change which .fxo files are loaded (specifically Casts Shadow and Tessellation).  Consequently, be sure that the .fxo files you are referencing exist.
+These are the known options for the `misc_flags` section of the material parameters - note that some of these are AI-derived and unconfirmed, and not every option is available in every game.  Also note that while these can be changed, they may change which .fxo files are loaded (specifically Casts Shadow and Tessellation).  Consequently, be sure that the .fxo files you are referencing exist.  *Credits: lakovic discovered several of the most important parameters via experimentation, and AI helped me find the rest via static decomp.*
 - Alpha blend mode (see [Wikipedia](https://en.wikipedia.org/wiki/Blend_modes) for an explanation)
   - 0: Opaque
   - 1: Alpha blend
